@@ -39,12 +39,12 @@ export function Hero({
       <div className="overflow-hidden bg-card sm:rounded-[28px]">
         <div className="dark-card photo-scrim !rounded-none">
           <Image src={image} alt={imageAlt} fill loading="eager" fetchPriority="high" sizes="100vw" quality={85} className="hero-zoom -z-20 object-cover object-[62%_55%] rtl:object-[38%_55%]" />
-          <div className="mx-auto grid min-h-[min(100svh-6rem,860px)] max-w-[1600px] items-end gap-12 px-6 pb-10 pt-32 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:pb-14">
+          <div className="mx-auto grid min-h-[min(100svh-6rem,860px)] max-w-[1600px] items-end gap-12 px-6 pb-10 pt-32 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:pb-14 short:pb-10 short:pt-28">
             <div className="max-w-[640px]">
               <p className="rise-fade eyebrow !text-sand">{eyebrow}</p>
               <h1 className="rise font-display text-hero mt-5 text-white [text-wrap:balance]">{title}</h1>
-              <p className="rise-fade mt-6 max-w-[44ch] text-lg text-white/90 [animation-delay:120ms]">{intro}</p>
-              <div className="rise-fade mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 [animation-delay:200ms]">
+              <p className="rise-fade mt-6 max-w-[44ch] text-lg short:mt-5 text-white/90 [animation-delay:120ms]">{intro}</p>
+              <div className="rise-fade mt-9 short:mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 [animation-delay:200ms]">
                 <Link href={menu.href} className="btn btn-sand action">
                   {menu.label} <IconArrow size={17} />
                 </Link>
@@ -61,7 +61,7 @@ export function Hero({
                 href={visit.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rise-fade action group mt-12 inline-flex items-center gap-4 text-white [animation-delay:280ms] lg:mt-16"
+                className="rise-fade action group mt-12 inline-flex items-center gap-4 text-white [animation-delay:280ms] lg:mt-16 short:mt-8"
               >
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-white group-hover:text-ink">
                   <IconArrowUpRight size={22} />
