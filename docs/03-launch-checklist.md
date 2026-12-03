@@ -6,7 +6,7 @@
 - [x] Catering and buffet: not offered, both stay off.
 - [ ] Street address or landmark (only the district, Al Badiah, is known).
 - [x] Menu: 100 dishes from the menu board.
-- [ ] Missing prices (Beef Curry, Beef Masala, Beef Fry, Unniyappam), Lunch dishes below the photo's edge, dish photos.
+- [ ] Missing prices (Beef Curry, Beef Masala, Beef Fry, Unniyappam), Lunch dishes below the photo's edge, the restaurant's own dish photos (47 dishes show stock photos for now).
 - [ ] Takeaway / delivery: which are offered; delivery area and fee.
 - [ ] Social links (confirm whether Instagram @official_bellpepper is theirs).
 - [ ] Arabic brand name in copy: "مطعم أبراج المدينة" (logo) or "مطعم بيل بيبر" (menu board).

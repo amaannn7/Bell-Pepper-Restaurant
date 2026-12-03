@@ -21,10 +21,10 @@ shared with, or connected to, the other site.
 | Part | Choice |
 |---|---|
 | Framework | Next.js 16.4 (App Router, Cache Components), React 19.3, TypeScript |
-| Styling | Tailwind CSS 4, design tokens in `src/app/globals.css` (black, pepper red and board yellow) |
-| Design | Bell Pepper's own look from its logo and menu board: black, pepper red and board yellow; bold condensed capitals (Barlow Condensed + Barlow; Cairo in Arabic); red board-tag labels, square buttons, yellow menu-board panels |
+| Styling | Tailwind CSS 4, design tokens in `src/app/globals.css` (Bell Pepper red, yellow and black from the logo) |
+| Design | Clean modern restaurant layout: dark rounded photo cards for heroes, white cards on linen, pill navigation. Newsreader + DM Sans (Noto Naskh Arabic + Readex Pro in Arabic) |
 | Motion | Light CSS only: hero text rises on load, the hero photo settles from 106%, text fades in once, photos open from an inset frame, hover zooms (one shared IntersectionObserver), a reviews marquee. Motion for the cart, menus and dialogs. No scroll-jacking or smooth-scroll library. All off with reduced motion. |
-| Photos | Representative Unsplash stock photos of peppers and fresh produce, 3840px WebP through `next/image`; credits in `docs/photo-credits.md`. Not photos of Bell Pepper's dishes or premises. |
+| Photos | Representative Pexels stock photos of dishes on Bell Pepper's menu (section photos 3840px, dish photos 1600px, WebP through `next/image`); credits in `docs/photo-credits.md`. Not photos of Bell Pepper's own food or premises. |
 | Data | PostgreSQL via Prisma 7 (`@prisma/adapter-pg`) |
 | Auth | Email + password (bcrypt), signed httpOnly session cookie (jose), roles Owner / Editor |
 | Images | Vercel Blob for admin uploads (local `public/uploads` in development) |
@@ -98,7 +98,7 @@ Seed options: `SEED_RESET_SETTINGS=1` (restore restaurant details to the default
 | Animations | `src/app/globals.css` (Motion section), `src/components/motion/*`, `src/components/home/*` |
 | Admin pages and actions | `src/app/admin/*`, `src/app/admin/actions.ts` |
 | Logo files (from the official logo, never redrawn) | `public/brand/`, built by `scripts/assets/logo.mjs` from `docs/brand/logo-original.jpeg` |
-| Site photos | `public/images/site/`, built by `scripts/assets/stock-images.mjs` |
+| Site and dish photos | `public/images/site/` and `public/images/menu/`, built by `scripts/assets/stock-images.mjs` |
 
 ## How ordering works
 

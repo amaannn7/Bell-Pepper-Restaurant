@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrow, IconPin, IconWhatsApp } from "@/components/ui/Icons";
+import { IconArrow, IconArrowUpRight, IconCutlery, IconWhatsApp } from "@/components/ui/Icons";
 import { SignatureCarousel, type Signature } from "./SignatureCarousel";
 
 /**
- * Bell Pepper home hero: a black band with a big condensed headline on the start side and a framed
- * photo (yellow block behind it, red sticker with the dish count) on the end side. Under it, a yellow
- * strip scrolls the menu's section names, like the restaurant's menu board.
+ * Home hero (reference layout): a dark rounded card with a full-bleed food photo, headline and
+ * calls to action on the start side, the signature-dish carousel on the end side, and a white
+ * band underneath with a round photo and two short lines.
  */
 export function Hero({
   eyebrow,
@@ -17,10 +17,9 @@ export function Hero({
   menu,
   whatsapp,
   visit,
-  sticker,
-  strip,
   signatures,
   carouselLabels,
+  band,
 }: {
   eyebrow: string;
   title: string;
@@ -31,82 +30,70 @@ export function Hero({
   /** Hidden until the restaurant's WhatsApp number is set. */
   whatsapp: { href: string; label: string } | null;
   visit: { href: string; label: string };
-  /** e.g. { big: "100", small: "dishes" }; hidden when the menu is empty. */
-  sticker: { big: string; small: string } | null;
-  /** Menu section names for the yellow strip; hidden when empty. */
-  strip: { label: string; href: string }[];
   signatures: Signature[];
   carouselLabels: { title: string; view: string; previous: string; next: string };
+  band: { image: string; imageAlt: string; href: string; hrefLabel: string; lead: string; text: string };
 }) {
-  const loop = [...strip, ...strip];
   return (
-    <section className="band-dark relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 pb-14 pt-32 sm:px-10 lg:min-h-[min(100svh,900px)] lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:px-14 lg:pb-20 lg:pt-36">
-        <div className="relative z-10 max-w-[680px]">
-          <p className="rise-fade eyebrow">{eyebrow}</p>
-          <h1 className="rise font-display text-hero mt-6 text-white [text-wrap:balance]">{title}</h1>
-          <span className="rise-fade mt-7 block h-1.5 w-24 rounded-full bg-sand [animation-delay:80ms]" aria-hidden />
-          <p className="rise-fade mt-7 max-w-[44ch] text-lg text-white/85 [animation-delay:120ms]">{intro}</p>
-          <div className="rise-fade mt-9 flex flex-wrap items-center gap-4 [animation-delay:200ms]">
-            <Link href={menu.href} className="btn btn-sand action">
-              {menu.label} <IconArrow size={17} />
-            </Link>
-            {whatsapp ? (
-              <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost action">
-                <IconWhatsApp size={18} /> {whatsapp.label}
+    <section className="sm:px-4 sm:pt-4">
+      <div className="overflow-hidden bg-card sm:rounded-[28px]">
+        <div className="dark-card photo-scrim !rounded-none">
+          <Image src={image} alt={imageAlt} fill loading="eager" fetchPriority="high" sizes="100vw" quality={85} className="hero-zoom -z-20 object-cover object-[62%_55%] rtl:object-[38%_55%]" />
+          <div className="mx-auto grid min-h-[min(100svh-6rem,860px)] max-w-[1600px] items-end gap-12 px-6 pb-10 pt-32 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:pb-14">
+            <div className="max-w-[640px]">
+              <p className="rise-fade eyebrow !text-sand">{eyebrow}</p>
+              <h1 className="rise font-display text-hero mt-5 text-white [text-wrap:balance]">{title}</h1>
+              <p className="rise-fade mt-6 max-w-[44ch] text-lg text-white/90 [animation-delay:120ms]">{intro}</p>
+              <div className="rise-fade mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 [animation-delay:200ms]">
+                <Link href={menu.href} className="btn btn-sand action">
+                  {menu.label} <IconArrow size={17} />
+                </Link>
+                {whatsapp ? (
+                  <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className="action group inline-flex items-center gap-3 text-white">
+                    <span className="grid h-12 w-12 place-items-center rounded-full border border-white/40 transition-colors group-hover:bg-white group-hover:text-ink">
+                      <IconWhatsApp size={19} />
+                    </span>
+                    {whatsapp.label}
+                  </a>
+                ) : null}
+              </div>
+              <a
+                href={visit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rise-fade action group mt-12 inline-flex items-center gap-4 text-white [animation-delay:280ms] lg:mt-16"
+              >
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-white group-hover:text-ink">
+                  <IconArrowUpRight size={22} />
+                </span>
+                <span className="max-w-[9rem] leading-snug">{visit.label}</span>
               </a>
-            ) : null}
-          </div>
-          <a
-            href={visit.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rise-fade group mt-10 inline-flex items-center gap-3 text-white/80 transition-colors [animation-delay:280ms] hover:text-sand"
-          >
-            <IconPin size={18} className="text-pepper" />
-            <span className="link-underline">{visit.label}</span>
-          </a>
-        </div>
-
-        <div className="rise-fade relative mx-auto w-full max-w-[520px] [animation-delay:150ms] lg:me-0">
-          <span className="absolute inset-0 translate-x-4 translate-y-4 rounded-[16px] bg-sand rtl:-translate-x-4" aria-hidden />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-ink-3">
-            <Image src={image} alt={imageAlt} fill loading="eager" fetchPriority="high" sizes="(max-width: 1024px) 92vw, 520px" quality={85} className="hero-zoom object-cover" />
-          </div>
-          {sticker ? (
-            <span className="absolute -top-6 end-[-0.5rem] grid h-28 w-28 rotate-[-10deg] place-items-center rounded-full bg-tag text-center text-white shadow-[4px_4px_0_rgb(0_0_0/0.35)] sm:-end-6 sm:h-32 sm:w-32">
-              <span>
-                <span className="font-display block text-[2.6rem] leading-none sm:text-[3rem]">{sticker.big}</span>
-                <span className="action mt-1 block text-[0.8rem] sm:text-[0.875rem]">{sticker.small}</span>
-              </span>
-            </span>
-          ) : null}
-          {signatures.length ? (
-            <div className="absolute -bottom-8 start-[-2rem] hidden xl:block">
+            </div>
+            <div className="rise-fade hidden justify-self-end [animation-delay:350ms] lg:block">
               <SignatureCarousel items={signatures} labels={carouselLabels} />
             </div>
-          ) : null}
-        </div>
-      </div>
-
-      {strip.length ? (
-        <div className="marquee relative overflow-hidden border-y-2 border-ink bg-board py-3 text-ink" style={{ ["--marquee-duration" as string]: `${Math.max(30, strip.length * 5)}s` }}>
-          <div className="marquee-track flex w-max items-center">
-            {loop.map((s, i) => (
-              <Link
-                key={`${s.href}-${i}`}
-                href={s.href}
-                aria-hidden={i >= strip.length ? true : undefined}
-                tabIndex={i >= strip.length ? -1 : undefined}
-                className="font-display flex items-center gap-6 px-3 text-[1.35rem] leading-none hover:text-tag sm:text-[1.6rem]"
-              >
-                {s.label}
-                <span className="block h-2.5 w-2.5 rotate-45 bg-tag" aria-hidden />
-              </Link>
-            ))}
           </div>
         </div>
-      ) : null}
+
+        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-6 py-8 sm:px-10 lg:grid-cols-[1fr_auto_1.35fr] lg:gap-10 lg:px-14 lg:py-10">
+          <div className="flex items-center gap-6">
+            <Link href={band.href} className="group relative block shrink-0" aria-label={band.hrefLabel}>
+              <span className="relative block h-24 w-24 overflow-hidden rounded-full sm:h-28 sm:w-28">
+                <Image src={band.image} alt={band.imageAlt} fill sizes="112px" quality={85} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              </span>
+              <span className="absolute -bottom-1 -end-3 grid h-12 w-12 place-items-center rounded-full bg-ink text-white ring-4 ring-card transition-colors group-hover:bg-bronze">
+                <IconArrowUpRight size={18} />
+              </span>
+            </Link>
+            <p className="max-w-[26ch] text-[1.05rem] leading-snug text-ink-3">{band.lead}</p>
+          </div>
+          <span className="hidden h-20 w-px bg-hair lg:block" aria-hidden />
+          <div className="flex items-center gap-6">
+            <IconCutlery size={44} className="hidden shrink-0 text-ink sm:block" />
+            <p className="font-display text-[clamp(1.25rem,2vw,1.7rem)] leading-snug text-ink">{band.text}</p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

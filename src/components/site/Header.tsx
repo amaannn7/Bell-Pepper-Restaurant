@@ -100,7 +100,7 @@ export function Header({
         <div
           className={`pointer-events-auto mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-3 transition-[max-width,background-color,padding,box-shadow,margin] duration-500 ease-[var(--ease-out-expo)] ${
             bar
-              ? "mt-1 h-16 max-w-[1180px] rounded-[12px] border-b-[3px] border-sand bg-ink/90 px-2.5 shadow-[0_18px_40px_rgb(0_0_0/0.25)] backdrop-blur-md sm:px-3"
+              ? "mt-1 h-16 max-w-[1180px] rounded-full bg-ink/85 px-2.5 shadow-[0_18px_40px_rgb(0_0_0/0.25)] ring-1 ring-white/10 backdrop-blur-md sm:px-3"
               : "h-[4.75rem] max-w-[1600px] px-3 sm:px-5 lg:px-8"
           }`}
         >
@@ -122,8 +122,8 @@ export function Header({
                   key={l.path}
                   href={href(locale, l.path || "/")}
                   aria-current={isActive(l.path) ? "page" : undefined}
-                  className={`action relative inline-flex h-11 items-center whitespace-nowrap px-3 transition-colors after:absolute after:inset-x-3 after:bottom-1.5 after:h-[3px] after:origin-left after:transition-transform rtl:after:origin-right ${
-                    isActive(l.path) ? "text-sand after:scale-x-100 after:bg-sand" : "text-white/90 after:scale-x-0 after:bg-sand hover:text-white hover:after:scale-x-100"
+                  className={`action inline-flex h-11 items-center whitespace-nowrap rounded-full transition-colors ${bar ? "px-4" : "px-5"} ${
+                    isActive(l.path) ? "bg-white text-ink" : "border border-white/20 text-white/90 hover:border-white/60 hover:text-white"
                   }`}
                 >
                   {l.label}
@@ -140,7 +140,7 @@ export function Header({
               hrefLang={other}
               lang={other}
               title={dict.nav.languageLabel}
-              className={`hidden h-11 items-center rounded-[6px] border border-white/25 px-4 text-white/90 transition-colors hover:border-white/60 hover:text-white sm:inline-flex ${other === "ar" ? "font-[family-name:var(--font-cairo)] text-[0.95rem]" : "action"}`}
+              className={`hidden h-11 items-center rounded-full border border-white/20 px-4 text-white/90 transition-colors hover:border-white/60 hover:text-white sm:inline-flex ${other === "ar" ? "font-[family-name:var(--font-readex)] text-[0.95rem]" : "action"}`}
             >
               {dict.nav.language}
             </a>
@@ -184,7 +184,7 @@ export function Header({
             role="dialog"
             aria-modal="true"
             aria-label={dict.nav.primary}
-            className="fixed inset-0 z-40 overflow-y-auto bg-ink text-white sm:inset-3 sm:rounded-[16px]"
+            className="fixed inset-0 z-40 overflow-y-auto bg-ink text-white sm:inset-3 sm:rounded-[28px]"
             initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0 round 28px)" }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0 round 28px)" }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0 round 28px)" }}
@@ -223,12 +223,12 @@ export function Header({
                 transition={{ delay: 0.35, duration: 0.6 }}
               >
                 <div>
-                  <p className="eyebrow">{dict.common.address}</p>
+                  <p className="eyebrow !text-sand">{dict.common.address}</p>
                   <p className="mt-3 max-w-[32ch] text-white/80">{contact.address}</p>
                 </div>
                 {contact.phone ? (
                   <div>
-                    <p className="eyebrow">{dict.common.phone}</p>
+                    <p className="eyebrow !text-sand">{dict.common.phone}</p>
                     <a href={`tel:${contact.phone}`} dir="ltr" className="mt-3 inline-block text-xl text-white hover:text-sand">
                       {contact.phoneLabel}
                     </a>
@@ -248,7 +248,7 @@ export function Header({
                     hrefLang={other}
                     lang={other}
                     onClick={() => closeMenu(false)}
-                    className={`btn btn-ghost ${other === "ar" ? "font-[family-name:var(--font-cairo)]" : "action"}`}
+                    className={`btn btn-ghost ${other === "ar" ? "font-[family-name:var(--font-readex)]" : "action"}`}
                   >
                     {dict.nav.language}
                   </a>

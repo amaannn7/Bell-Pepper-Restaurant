@@ -74,7 +74,7 @@ export function BuffetSection({
               .filter((g) => g.items.length)
               .map((g) => (
                 <div key={g.title}>
-                  <h3 className="eyebrow">{g.title}</h3>
+                  <h3 className="eyebrow !text-sand">{g.title}</h3>
                   <p className="mt-2 text-white/80">{g.items.join(" · ")}</p>
                 </div>
               ))}

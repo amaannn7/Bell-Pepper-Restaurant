@@ -48,7 +48,7 @@ export const MenuTabs = memo(function MenuTabs({
             data-tab={s.slug}
             disabled={!!s.disabled}
             onClick={() => onSelect(s.slug)}
-            className={`action h-11 shrink-0 touch-manipulation whitespace-nowrap rounded-[6px] px-4 transition-colors disabled:opacity-30 ${on ? "bg-tag text-white" : "text-ink-3 hover:bg-linen"}`}
+            className={`action h-11 shrink-0 touch-manipulation whitespace-nowrap rounded-full px-4 transition-colors disabled:opacity-30 ${on ? "bg-ink text-white" : "text-ink-3 hover:bg-linen"}`}
           >
             {s.name}
           </button>

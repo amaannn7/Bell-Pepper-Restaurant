@@ -13,7 +13,6 @@ import { Hero } from "@/components/home/Hero";
 import { Kitchen } from "@/components/home/Kitchen";
 import { SignatureDishes } from "@/components/home/SignatureDishes";
 import { CategoryGrid, type CategoryCard } from "@/components/home/CategoryGrid";
-import { MenuBoard, type BoardSection } from "@/components/home/MenuBoard";
 import { BuffetSection } from "@/components/home/BuffetSection";
 import { Gallery } from "@/components/home/Gallery";
 import { Reviews } from "@/components/home/Reviews";
@@ -59,23 +58,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       };
     });
 
-  // Menu board (used while no section has a dish photo): each section with its first few dishes.
-  const BOARD_ROWS = 3;
-  const board: BoardSection[] = menu
-    .filter((cat) => cat.items.length)
-    .map((cat) => {
-      const rest = cat.items.length - BOARD_ROWS;
-      return {
-        slug: cat.slug,
-        name: pick(cat, "name", lang),
-        href: href(lang, `/menu#${cat.slug}`),
-        more: rest > 0 ? (lang === "ar" ? `+ ${rest} أطباق أخرى` : `+ ${rest} more`) : null,
-        // Priced dishes first, so a section never opens with "price on request" rows.
-        items: [...cat.items.filter((i) => lowestPrice(i.variants) != null), ...cat.items.filter((i) => lowestPrice(i.variants) == null)].slice(0, BOARD_ROWS).map((i) => ({ id: i.id, name: name(i), price: priceLabel(i) })),
-      };
-    });
-  const anyCategoryPhoto = cards.some((c) => c.image);
-
   // Hero carousel: one dish from each menu section (not the featured ones, which have their own section).
   const featuredSlugs = new Set(featured.slice(0, 6).map((i) => i.slug));
   const signatures = menu
@@ -116,10 +98,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             : null
         }
         visit={{ href: settings.mapsUrl, label: dict.common.visitLocation }}
-        sticker={items.length ? { big: String(items.length), small: dict.menu.dishes } : null}
-        strip={menu.filter((cat) => cat.items.length).map((cat) => ({ label: pick(cat, "name", lang), href: href(lang, `/menu#${cat.slug}`) }))}
         signatures={signatures}
         carouselLabels={{ title: dict.common.signature, view: dict.common.viewInMenu, previous: dict.common.previous, next: dict.common.next }}
+        band={{
+          image: siteImages.band.src,
+          imageAlt: alt(siteImages.band, lang),
+          href: href(lang, "/about"),
+          hrefLabel: dict.common.ourStory,
+          lead: c("home.hero.scrollLine"),
+          text: c("home.intro.text"),
+        }}
       />
 
       {featured.length ? (
@@ -134,22 +122,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         />
       ) : null}
 
-      {cards.length && anyCategoryPhoto ? (
-        <CategoryGrid eyebrow={c("home.categories.eyebrow")} title={c("home.categories.title")} text={c("home.categories.text")} cards={cards} />
-      ) : board.length ? (
-        <MenuBoard
-          eyebrow={c("home.categories.eyebrow")}
-          title={c("home.categories.title")}
-          text={c("home.categories.text")}
-          sections={board}
-          cta={{ href: href(lang, "/menu"), label: dict.common.viewMenu }}
-        />
-      ) : null}
-
       <Kitchen
         eyebrow={c("home.story.eyebrow")}
         title={c("home.story.title")}
-        pillars={[1, 2, 3].map((n) => ({ title: c(`home.story.${n}.title`), text: c(`home.story.${n}.text`) }))}
+        pillars={[1, 2, 3].map((n, i) => {
+          const photo = siteImages.kitchen[i];
+          return { title: c(`home.story.${n}.title`), text: c(`home.story.${n}.text`), image: photo.src, alt: alt(photo, lang) };
+        })}
         more={{ href: href(lang, "/about"), label: dict.common.ourStory }}
       />
 
@@ -173,6 +152,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         />
       ) : null}
 
+      {cards.length ? <CategoryGrid eyebrow={c("home.categories.eyebrow")} title={c("home.categories.title")} text={c("home.categories.text")} cards={cards} /> : null}
 
       <section id="reviews" className="scroll-mt-24 py-10 lg:py-14">
         <Reviews

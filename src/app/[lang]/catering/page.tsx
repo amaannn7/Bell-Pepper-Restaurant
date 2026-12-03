@@ -73,7 +73,7 @@ export default async function CateringPage({ params }: PageProps<"/[lang]/cateri
       <section className="px-3 sm:px-4">
         <div className="dark-card mx-auto grid max-w-[1600px] items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1fr_1fr] lg:px-14 lg:py-20">
           <div>
-            <p data-reveal className="eyebrow">
+            <p data-reveal className="eyebrow !text-sand">
               {c("catering.hero.eyebrow")}
             </p>
             <h2 data-reveal className="font-display text-display mt-4 text-white">

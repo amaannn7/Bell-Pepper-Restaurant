@@ -10,14 +10,14 @@ import { SocialLinks } from "./SocialLinks";
 import { navLinks } from "./nav";
 import { IconArrowUpRight, IconPhone, IconWhatsApp } from "@/components/ui/Icons";
 
-/** Full-width black band with a yellow top edge, at the bottom of every page. */
+/** Dark rounded card at the bottom of every page. */
 export function Footer({ locale, dict, settings, tagline }: { locale: Locale; dict: Dictionary; settings: SiteSettingsData; tagline: string }) {
   const hours = settings.hours.length ? groupHours(settings.hours, dict.days, locale, dict.common.closed) : [];
   const pages = [{ path: "/", label: dict.nav.home }, ...navLinks(dict, { catering: settings.cateringEnabled })];
   const address = locale === "ar" ? settings.addressAr : settings.addressEn;
   return (
-    <footer className="band-dark border-t-[6px] border-sand">
-      <div>
+    <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
+      <div className="dark-card">
         <div className="mx-auto grid max-w-[var(--container-site)] gap-12 px-6 pb-10 pt-16 sm:px-10 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:gap-10 lg:pt-20">
           <div className="max-w-sm">
             <Logo locale={locale} size="md" />
@@ -27,7 +27,7 @@ export function Footer({ locale, dict, settings, tagline }: { locale: Locale; di
             </div>
           </div>
           <nav aria-label={locale === "ar" ? "روابط التذييل" : "Footer"}>
-            <p className="eyebrow">{locale === "ar" ? "الصفحات" : "Pages"}</p>
+            <p className="eyebrow !text-sand">{locale === "ar" ? "الصفحات" : "Pages"}</p>
             <ul className="mt-5 grid gap-2.5">
               {pages.map((l) => (
                 <li key={l.path}>
@@ -39,7 +39,7 @@ export function Footer({ locale, dict, settings, tagline }: { locale: Locale; di
             </ul>
           </nav>
           <div>
-            <p className="eyebrow">{dict.common.hours}</p>
+            <p className="eyebrow !text-sand">{dict.common.hours}</p>
             {!hours.length ? <p className="mt-5 text-white/75">{dict.common.hoursTbc}</p> : null}
             <dl className="mt-5 grid gap-3 empty:hidden">
               {hours.map((h) => (
@@ -53,7 +53,7 @@ export function Footer({ locale, dict, settings, tagline }: { locale: Locale; di
             </dl>
           </div>
           <div>
-            <p className="eyebrow">{dict.common.address}</p>
+            <p className="eyebrow !text-sand">{dict.common.address}</p>
             <p className="mt-5 text-white/75">{address}</p>
             <a href={settings.mapsUrl} target="_blank" rel="noopener noreferrer" className="action mt-3 inline-flex items-center gap-2 text-white hover:text-sand">
               {dict.common.directions} <IconArrowUpRight size={16} />

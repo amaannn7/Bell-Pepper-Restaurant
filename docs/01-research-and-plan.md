@@ -17,7 +17,7 @@ restaurant's confirmation, and how the shared design system was adapted to Bell 
 | WhatsApp number | +966 53 008 4807 (same number) | Owner (3 Dec 2026) | Verified; ordering is on |
 | Opening hours | Every day, 6 AM to midnight | Placeholder chosen at the owner's request | **Placeholder: replace with the real hours** |
 | Menu and prices | 100 dishes in 12 sections, transcribed from a readable photo of the menu board (Apr 2026) | Owner (3 Dec 2026) | Verified, except: Beef Curry, Beef Masala, Beef Fry (prices overwritten by hand, illegible) and Unniyappam (price hidden) show "price on request"; Lunch rows below the photo's edge are missing; calories too small to read. Details in `scripts/menu/build-menu.py` |
-| Dish photos | None | - | Optional: add in Admin → Menu items |
+| Dish photos | Representative Pexels stock photos for 47 dishes (not the restaurant's own food) | - | Replace with the restaurant's photos in Admin → Menu items |
 | Arabic name on the menu board | مطعم بيل بيبر | Owner's menu-board photo (header is legible) | Verified |
 | Google rating, reviews | Not readable | - | Optional: add in Admin |
 | Instagram / TikTok / Snapchat / Facebook | Not confirmed | - | An Instagram account "@official_bellpepper" titled "Bell Pepper Restaurant" exists but shows no location; confirm before linking |
@@ -44,25 +44,16 @@ Camel, rabbit & duck; Vegetarian; Fried rice & noodles; Kothu porotta) so the me
 After the first seed, the menu is edited in **Admin → Categories / Menu items**. To re-seed a database
 from the file: `SEED_RESET_MENU=1 npm run db:seed` (replaces the whole menu).
 
-While no dish has a photo, the menu page and the home page show the menu as a yellow menu board.
-Photo layouts (photo cards, category tiles, the hero dish carousel) switch on by themselves once dish
-photos are added in the admin.
+47 dishes have a representative stock photo (only where a photo really shows that dish; the rest show
+the cutlery placeholder). A dish gets one when `public/images/menu/<slug>.webp` exists when
+`build-menu.py` runs. Menu sections where fewer than half the dishes have a photo use the list layout
+instead of photo cards.
 
 ## 3. Design
 
-Bell Pepper has its own look, taken from its logo and the menu board in the restaurant, on the same
-code base as the sister site (cart, WhatsApp ordering, admin, bilingual RTL support are shared):
-
-- **Type:** Barlow Condensed in bold capitals for headings (like "RESTAURANT" in the logo and the board's
-  section labels), Barlow for text; Cairo in Arabic.
-- **Labels:** red "board tags" (white capitals on red, like the board's section headings).
-- **Shapes:** square-cornered buttons with a red offset shadow on the yellow ones, small radii, black
-  borders and hard offset shadows on board panels.
-- **Home:** black hero with a framed photo on a yellow block and a red dish-count sticker; a yellow strip
-  scrolling the menu sections; a yellow menu-board panel with sections, dotted leaders and prices; the
-  three ordering steps as numbered cards.
-- **Menu page:** yellow board list with both languages per dish, like the printed board.
-- **Inner pages and footer:** full-width black bands with a yellow edge.
+The design is the sister site's, unchanged in structure and type: same pages, sections, components,
+spacing, type scale, radii and motion (the owner asked to keep the fonts and layout as they are). Only
+restaurant-specific parts changed: colours from the logo, the logo, the photos and the text.
 
 ### Colour (from the logo)
 The logo is glossy red script and yellow capitals on black (sampled: red #ED0609, yellow #F9E206).
@@ -87,13 +78,17 @@ panel, footer, admin). The script "B" of "Bell" is the favicon / app icon (on bl
 mark in the empty cart (`logo-mark.png`).
 
 ### Type
-Barlow Condensed (headings, buttons, labels) and Barlow (text); Cairo for Arabic headings and text.
-Fonts load through `next/font` (`src/app/fonts.ts`).
+Unchanged (Newsreader + DM Sans; Noto Naskh Arabic + Readex Pro), loaded through `next/font`
+(`src/app/fonts.ts`).
 
 ### Photos
-No photos of Bell Pepper's food or premises exist online. The site uses 13 free Unsplash photos of
-peppers and fresh produce (red, yellow, black, matching the logo), chosen so they suggest no particular
-cuisine and show no recognisable restaurant interior. Central list: `src/content/brand.ts`.
+No photos of Bell Pepper's food or premises exist online. The site uses free Pexels stock photos of
+dishes that are on Bell Pepper's menu board (biryani, porotta, appam, dosa, idli, curries, fish fry,
+fried rice, noodles, kothu porotta...), for the section photos and as dish photos. They are
+representative, not the restaurant's own food; credits in `docs/photo-credits.md`, list in
+`src/content/brand.ts` and `scripts/assets/stock-images.mjs`. The home hero is mirrored for English so
+the headline always sits on the dark side of the photo. The hero carousel is labelled "From the menu",
+not "Signature dishes", because the restaurant has named no signature dishes.
 
 ### Copy
 Written from verified facts only: the names, the district, and what the site lets visitors do (browse

@@ -28,6 +28,12 @@ export const contentDefaults: ContentDefault[] = [
     en: "Welcome to Bell\u00a0Pepper Restaurant",
     ar: "أهلاً بكم في مطعم أبراج المدينة",
   },
+  {
+    key: "home.intro.text", group: "Home: hero", label: "Large line in the white band under the hero", multiline: true,
+    en: "Bell Pepper Restaurant is in Al Badiah, Riyadh. See the full menu online, then come and visit us.",
+    ar: "مطعم أبراج المدينة لتقديم الوجبات في حي البديعة بالرياض. تصفّح القائمة كاملة على الموقع، ثم تفضّل بزيارتنا.",
+  },
+  { key: "home.hero.scrollLine", group: "Home: hero", label: "Line beside the round photo (links to About)", en: "Get to know Bell Pepper Restaurant.", ar: "تعرّف على مطعم أبراج المدينة." },
 
   // Home: how to order (photo section with three numbered notes)
   { key: "home.story.eyebrow", group: "Home: how to order", label: "Section label", en: "How to order", ar: "كيف تطلب" },

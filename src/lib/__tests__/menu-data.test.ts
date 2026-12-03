@@ -41,6 +41,8 @@ describe("site photos and brand files", () => {
     const all = [
       siteImages.hero.en,
       siteImages.hero.ar,
+      siteImages.band,
+      ...siteImages.kitchen,
       siteImages.cateringBand,
       siteImages.buffet,
       ...Object.values(siteImages.pages),

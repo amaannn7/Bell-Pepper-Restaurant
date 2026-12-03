@@ -158,6 +158,10 @@ def halalas(p):
     return None if p is None else round(p * 100)
 
 
+# Representative stock photos (scripts/assets/stock-images.mjs, credits in docs/photo-credits.md):
+# a dish gets one when public/images/menu/<slug>.webp exists.
+PHOTOS = Path(__file__).resolve().parents[2] / "public" / "images" / "menu"
+
 categories, items, seen = [], [], set()
 for ci, (cslug, cen, car, dishes) in enumerate(MENU):
     categories.append({"slug": cslug, "nameEn": cen, "nameAr": car, "descriptionEn": "", "descriptionAr": "", "sortOrder": ci})
@@ -174,7 +178,7 @@ for ci, (cslug, cen, car, dishes) in enumerate(MENU):
             "nameAr": ar,
             "descriptionEn": "",
             "descriptionAr": "",
-            "imageUrl": None,
+            "imageUrl": f"/images/menu/{slug}.webp" if (PHOTOS / f"{slug}.webp").exists() else None,
             "cutoutUrl": None,
             "cutoutWhole": False,
             "isFeatured": False,
