@@ -13,10 +13,9 @@ shared with, or connected to, the other site.
 - **Admin:** `/admin` (menu, prices, photos, categories, restaurant details, website text, catering
   packages, reviews, gallery, enquiries inbox, admin users)
 
-> **Before launch:** the restaurant's phone, WhatsApp number, opening hours, street address and menu are
-> not published anywhere online, so they are left empty rather than invented. The site hides what is
-> missing (ordering shows a "coming soon" note until the WhatsApp number is set). Fill them in under
-> Admin → Restaurant details and Admin → Menu items. See `docs/01-research-and-plan.md`.
+> **Before launch:** the opening hours are placeholders (every day, 6 AM to midnight) and the menu is still
+> empty (the supplied menu-board photo is too small to read). Replace the hours under Admin → Restaurant
+> details and add dishes under Admin → Menu items. See `docs/01-research-and-plan.md`.
 
 ## Stack
 

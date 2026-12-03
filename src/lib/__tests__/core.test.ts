@@ -42,6 +42,15 @@ describe("hours", () => {
       { days: "Thursday to Friday", range: "6 AM to 2 AM" },
     ]);
   });
+  it("says every day when the whole week shares one range, and closes at midnight", () => {
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const daily = [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, open: "06:00", close: "00:00", closed: false }));
+    expect(groupHours(daily, days, "en", "Closed")).toEqual([{ days: "Every day", range: "6 AM to 12 AM" }]);
+    expect(groupHours(daily, days, "ar", "مغلق")[0].days).toBe("يومياً");
+    expect(isOpenAt(daily, riyadh("2026-11-22T23:59:00"))).toBe(true);
+    expect(isOpenAt(daily, riyadh("2026-11-23T00:00:00"))).toBe(false);
+    expect(isOpenAt(daily, riyadh("2026-11-23T05:59:00"))).toBe(false);
+  });
   it("knows when the restaurant is open, including after midnight", () => {
     expect(isOpenAt(hours, riyadh("2026-11-22T12:00:00"))).toBe(true); // Sunday noon
     expect(isOpenAt(hours, riyadh("2026-11-22T05:59:00"))).toBe(false); // Sunday before opening

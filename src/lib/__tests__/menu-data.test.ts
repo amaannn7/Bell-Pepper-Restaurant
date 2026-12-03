@@ -69,11 +69,11 @@ describe("restaurant defaults (nothing invented)", () => {
     expect(settingsDefaults.nameEn).toBe("Bell Pepper Restaurant");
     expect(settingsDefaults.nameAr).toBe("مطعم أبراج المدينة لتقديم الوجبات");
   });
-  it("leaves unverified contact details empty and flags them for the admin", () => {
-    expect(settingsDefaults.phone).toBe("");
-    expect(settingsDefaults.whatsapp).toBe("");
-    expect(settingsDefaults.hours).toEqual([]);
-    for (const k of ["whatsapp", "phone", "hours", "menu"]) expect(settingsDefaults.unconfirmed).toContain(k);
+  it("uses the owner's number and flags the placeholder hours and missing menu for the admin", () => {
+    expect(settingsDefaults.phone).toBe("+966530084807");
+    expect(settingsDefaults.whatsapp).toBe("+966530084807");
+    expect(settingsDefaults.hours).toHaveLength(7);
+    for (const k of ["hours", "menu"]) expect(settingsDefaults.unconfirmed).toContain(k);
     expect(settingsDefaults.buffetEnabled).toBe(false);
     expect(settingsDefaults.cateringEnabled).toBe(false);
   });

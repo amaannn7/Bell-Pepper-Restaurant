@@ -13,15 +13,16 @@ restaurant's confirmation, and how the shared design system was adapted to Bell 
 | Map pin | 24.620095, 46.6852799 | Google Maps listing | Verified |
 | District | Al Badiah (البديعة), Shumaisi municipality, Riyadh | OpenStreetMap reverse lookup of the map pin | Verified (district level only) |
 | Street address | Not found | - | **Needs confirmation** |
-| Phone | Not found | - | **Needs confirmation** (hidden on the site) |
-| WhatsApp number | Not found | - | **Needs confirmation** (ordering shows "coming soon" until set) |
-| Opening hours | Not found | - | **Needs confirmation** (site says "will be added soon") |
-| Menu, prices, photos | Not found | - | **Needs the printed menu or a delivery-app link** |
+| Phone | +966 53 008 4807 | Owner (3 Dec 2026) | Verified |
+| WhatsApp number | +966 53 008 4807 (same number) | Owner (3 Dec 2026) | Verified; ordering is on |
+| Opening hours | Every day, 6 AM to midnight | Placeholder chosen at the owner's request | **Placeholder: replace with the real hours** |
+| Menu, prices, photos | A photo of the menu board was supplied, but at 224 × 224 px no dish name or price is legible (AI upscaling with Upscayl did not recover the text) | Owner | **Needs a full-resolution photo of the board** |
+| Arabic name on the menu board | مطعم بيل بيبر | Owner's menu-board photo (header is legible) | Verified |
 | Google rating, reviews | Not readable | - | Optional: add in Admin |
 | Instagram / TikTok / Snapchat / Facebook | Not confirmed | - | An Instagram account "@official_bellpepper" titled "Bell Pepper Restaurant" exists but shows no location; confirm before linking |
 | Email | Not found | - | Optional |
 | Delivery | Not confirmed | - | Off until confirmed (takeaway orders only) |
-| Catering, buffet | None published | - | Both sections hidden until switched on |
+| Catering, buffet | Not offered | Owner (3 Dec 2026) | Both sections stay hidden |
 | Cuisine, history, founding year | None published | - | Not stated anywhere on the site |
 
 ### How this was researched (3 Dec 2026)
@@ -101,12 +102,12 @@ Admin → Website text.
 - Browser storage and cookie names use a `bp_` prefix.
 
 ## 5. Open questions for the restaurant
-1. WhatsApp number for orders, and a phone number for calls.
-2. Opening hours for each day.
+1. ~~WhatsApp and phone~~ (supplied: +966 53 008 4807).
+2. The real opening hours (the site shows placeholder times: every day, 6 AM to midnight).
 3. Street address or landmark (only the district is known).
-4. The menu: printed menu photos or a delivery-app link, with prices; photos of the dishes.
+4. The menu: a full-resolution photo of the menu board (straight on, readable prices), or a delivery-app link; photos of the dishes.
 5. Takeaway and delivery: which are offered, delivery area and fee.
 6. Social media accounts (is @official_bellpepper on Instagram yours?).
-7. Arabic brand name in copy: keep "مطعم أبراج المدينة" (as on the logo) or use "بيل بيبر"?
-8. Catering or a buffet, if offered.
+7. Arabic brand name in copy: keep "مطعم أبراج المدينة" (as on the logo) or use "مطعم بيل بيبر" (as on the menu board)?
+8. ~~Catering or a buffet~~ (not offered).
 9. A short description of the restaurant (cuisine, story) in your own words, for the About page.

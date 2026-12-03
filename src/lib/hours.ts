@@ -41,6 +41,7 @@ export function groupHours(
     else groups.push({ from: day, to: day, range });
   }
   const sep = locale === "ar" ? " إلى " : " to ";
+  if (groups.length === 1) return [{ days: locale === "ar" ? "يومياً" : "Every day", range: groups[0].range }];
   return groups.map((g) => ({
     days: g.from === g.to ? dayNames[g.from] : `${dayNames[g.from]}${sep}${dayNames[g.to]}`,
     range: g.range,

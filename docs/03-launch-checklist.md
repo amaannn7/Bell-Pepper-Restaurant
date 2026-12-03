@@ -1,15 +1,14 @@
 # Launch checklist
 
 ## 1. Get from the restaurant (shown as reminders in Admin → Overview)
-- [ ] WhatsApp number for orders (ordering stays in "coming soon" mode until it is set).
-- [ ] Phone number for calls.
-- [ ] Opening hours, then tick "Show opening hours on the website".
+- [x] WhatsApp number and phone: +966 53 008 4807.
+- [ ] Real opening hours (placeholder now: every day, 6 AM to midnight).
+- [x] Catering and buffet: not offered, both stay off.
 - [ ] Street address or landmark (only the district, Al Badiah, is known).
-- [ ] The menu with prices (printed menu photos or a delivery-app link) and dish photos.
+- [ ] The menu with prices (a full-resolution photo of the menu board, or a delivery-app link) and dish photos.
 - [ ] Takeaway / delivery: which are offered; delivery area and fee.
 - [ ] Social links (confirm whether Instagram @official_bellpepper is theirs).
-- [ ] Arabic brand name in copy: "مطعم أبراج المدينة" (logo) or "بيل بيبر".
-- [ ] Catering or buffet: switch on in Restaurant details only if offered, after filling in the text.
+- [ ] Arabic brand name in copy: "مطعم أبراج المدينة" (logo) or "مطعم بيل بيبر" (menu board).
 - [ ] Their own description for the About page; review all of Admin → Website text.
 - [ ] Happy to show representative stock photos for now (credits in `docs/photo-credits.md`).
 
