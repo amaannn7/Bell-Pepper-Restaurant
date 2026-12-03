@@ -25,7 +25,7 @@ export function CateringBand({
       <div className="dark-card photo-scrim mx-auto flex min-h-[min(80svh,640px)] max-w-[1600px] items-end">
         <Image src={image} alt={imageAlt} fill sizes="100vw" quality={85} className="-z-20 object-cover" />
         <div className="w-full px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-          <p data-reveal className="eyebrow !text-sand">
+          <p data-reveal className="eyebrow">
             {eyebrow}
           </p>
           <h2 data-reveal id="catering-band-title" className="font-display text-display mt-4 max-w-[18ch] text-white [text-wrap:balance]">

@@ -1,5 +1,2631 @@
 {
-  "source": "No Bell Pepper menu is published online (checked 3 Dec 2026: Google Maps, delivery apps, social media). Add dishes in Admin > Menu items, or transcribe the restaurant's printed menu into this file before the first deploy (see docs/01-research-and-plan.md).",
-  "categories": [],
-  "items": []
+  "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026). Names and prices as printed; see scripts/menu/build-menu.py for what could not be read.",
+  "categories": [
+    {
+      "slug": "hot-beverages",
+      "nameEn": "Hot Beverages",
+      "nameAr": "المشروبات الساخنة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 0
+    },
+    {
+      "slug": "breakfast",
+      "nameEn": "Breakfast",
+      "nameAr": "الفطور",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 1
+    },
+    {
+      "slug": "rice-biriyani",
+      "nameEn": "Meals, Rice & Biriyani",
+      "nameAr": "الوجبات والأرز والبرياني",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 2
+    },
+    {
+      "slug": "chicken",
+      "nameEn": "Chicken",
+      "nameAr": "الدجاج",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 3
+    },
+    {
+      "slug": "beef-mutton",
+      "nameEn": "Beef & Mutton",
+      "nameAr": "لحم البقر والضأن",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 4
+    },
+    {
+      "slug": "seafood",
+      "nameEn": "Fish & Seafood",
+      "nameAr": "الأسماك والمأكولات البحرية",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 5
+    },
+    {
+      "slug": "camel-rabbit-duck",
+      "nameEn": "Camel, Rabbit & Duck",
+      "nameAr": "الجمل والأرنب والبط",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 6
+    },
+    {
+      "slug": "vegetarian",
+      "nameEn": "Vegetarian",
+      "nameAr": "الأطباق النباتية",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 7
+    },
+    {
+      "slug": "fried-rice-noodles",
+      "nameEn": "Fried Rice & Noodles",
+      "nameAr": "الأرز المقلي والنودلز",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 8
+    },
+    {
+      "slug": "kothu-porotta",
+      "nameEn": "Kothu Porotta",
+      "nameAr": "كوتو بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 9
+    },
+    {
+      "slug": "sandwich",
+      "nameEn": "Sandwich",
+      "nameAr": "الساندويتش",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 10
+    },
+    {
+      "slug": "snacks",
+      "nameEn": "Snacks",
+      "nameAr": "الوجبات الخفيفة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "sortOrder": 11
+    }
+  ],
+  "items": [
+    {
+      "slug": "tea",
+      "category": "hot-beverages",
+      "nameEn": "Tea",
+      "nameAr": "شاي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 150,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "coffee",
+      "category": "hot-beverages",
+      "nameEn": "Coffee",
+      "nameAr": "قهوة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "horlicks",
+      "category": "hot-beverages",
+      "nameEn": "Horlicks",
+      "nameAr": "هورليكس",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "boost",
+      "category": "hot-beverages",
+      "nameEn": "Boost",
+      "nameAr": "تعزيز",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "porotta",
+      "category": "breakfast",
+      "nameEn": "Porotta",
+      "nameAr": "بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "pathiri",
+      "category": "breakfast",
+      "nameEn": "Pathiri",
+      "nameAr": "باتيري",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "appam",
+      "category": "breakfast",
+      "nameEn": "Appam",
+      "nameAr": "ابام",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "idiyappam",
+      "category": "breakfast",
+      "nameEn": "Idiyappam",
+      "nameAr": "إيديابام",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "idli",
+      "category": "breakfast",
+      "nameEn": "Idli",
+      "nameAr": "إدلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "dosa",
+      "category": "breakfast",
+      "nameEn": "Dosa",
+      "nameAr": "دوسة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "masala-dosa",
+      "category": "breakfast",
+      "nameEn": "Masala Dosa",
+      "nameAr": "ماسالا دوسة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 6,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 600,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ghee-roast",
+      "category": "breakfast",
+      "nameEn": "Ghee Roast",
+      "nameAr": "سمن مشوي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 7,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 600,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "poori-set",
+      "category": "breakfast",
+      "nameEn": "Poori Set",
+      "nameAr": "مجموعة بوري",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 8,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chappathi",
+      "category": "breakfast",
+      "nameEn": "Chappathi",
+      "nameAr": "تشاباتي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 9,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "puttu",
+      "category": "breakfast",
+      "nameEn": "Puttu",
+      "nameAr": "بوتو",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 10,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "egg-curry",
+      "category": "breakfast",
+      "nameEn": "Egg Curry",
+      "nameAr": "كاري البيض",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 11,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "egg-roast",
+      "category": "breakfast",
+      "nameEn": "Egg Roast",
+      "nameAr": "بيض مشوي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 12,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "alu-baji",
+      "category": "breakfast",
+      "nameEn": "Alu Baji",
+      "nameAr": "آلو باجي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 13,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chana",
+      "category": "breakfast",
+      "nameEn": "Chana",
+      "nameAr": "شانا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 14,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "moong-dal",
+      "category": "breakfast",
+      "nameEn": "Moong Dal",
+      "nameAr": "مونج دال",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 15,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "green-peas",
+      "category": "breakfast",
+      "nameEn": "Green Peas",
+      "nameAr": "البازلاء الخضراء",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 16,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "veg-mix",
+      "category": "breakfast",
+      "nameEn": "Veg Mix",
+      "nameAr": "مزيج الخضار",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 17,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-liver",
+      "category": "breakfast",
+      "nameEn": "Chicken Liver",
+      "nameAr": "كبد الدجاج",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 18,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "keema",
+      "category": "breakfast",
+      "nameEn": "Keema",
+      "nameAr": "كيما",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 19,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-curry",
+      "category": "breakfast",
+      "nameEn": "Fish Curry",
+      "nameAr": "كاري السمك",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 20,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 700,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "uppma",
+      "category": "breakfast",
+      "nameEn": "Uppma",
+      "nameAr": "أوبما",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 21,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "meals",
+      "category": "rice-biriyani",
+      "nameEn": "Meals",
+      "nameAr": "وجبات",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 800,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ghee-rice",
+      "category": "rice-biriyani",
+      "nameEn": "Ghee Rice",
+      "nameAr": "أرز بالسمن",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 800,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-biriyani",
+      "category": "rice-biriyani",
+      "nameEn": "Chicken Biriyani",
+      "nameAr": "برياني دجاج",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "beef-biriyani",
+      "category": "rice-biriyani",
+      "nameEn": "Beef Biriyani",
+      "nameAr": "برياني لحم بقري",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mutton-biriyani",
+      "category": "rice-biriyani",
+      "nameEn": "Mutton Biriyani",
+      "nameAr": "برياني لحم ضأن",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1600,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-biriyani",
+      "category": "rice-biriyani",
+      "nameEn": "Fish Biriyani",
+      "nameAr": "برياني سمك",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1600,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-masala",
+      "category": "chicken",
+      "nameEn": "Chicken Masala",
+      "nameAr": "دجاج ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-kuruma",
+      "category": "chicken",
+      "nameEn": "Chicken Kuruma",
+      "nameAr": "دجاج كوروما",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-parattu",
+      "category": "chicken",
+      "nameEn": "Chicken Parattu",
+      "nameAr": "دجاج باراتو",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-65",
+      "category": "chicken",
+      "nameEn": "Chicken 65",
+      "nameAr": "دجاج ٦٥",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-garlic",
+      "category": "chicken",
+      "nameEn": "Chicken Garlic",
+      "nameAr": "دجاج بالثوم",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-ginger",
+      "category": "chicken",
+      "nameEn": "Chicken Ginger",
+      "nameAr": "دجاج بالزنجبيل",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-pepper",
+      "category": "chicken",
+      "nameEn": "Chicken Pepper",
+      "nameAr": "دجاج بالفلفل",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 6,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "butter-chicken",
+      "category": "chicken",
+      "nameEn": "Butter Chicken",
+      "nameAr": "دجاج بالزبدة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 7,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-chilly",
+      "category": "chicken",
+      "nameEn": "Chicken Chilly",
+      "nameAr": "دجاج بالفلفل الحار",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 8,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-manjoori",
+      "category": "chicken",
+      "nameEn": "Chicken Manjoori",
+      "nameAr": "دجاج مانجوري",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 9,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-roast",
+      "category": "chicken",
+      "nameEn": "Chicken Roast",
+      "nameAr": "دجاج مشوي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 10,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "beef-curry",
+      "category": "beef-mutton",
+      "nameEn": "Beef Curry",
+      "nameAr": "كاري لحم بقري",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": null,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "beef-masala",
+      "category": "beef-mutton",
+      "nameEn": "Beef Masala",
+      "nameAr": "لحم ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": null,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "beef-fry",
+      "category": "beef-mutton",
+      "nameEn": "Beef Fry",
+      "nameAr": "لحم بقري مقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": null,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "beef-chilly",
+      "category": "beef-mutton",
+      "nameEn": "Beef Chilly",
+      "nameAr": "لحم بقري حار",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "beef-dry-fry",
+      "category": "beef-mutton",
+      "nameEn": "Beef Dry Fry",
+      "nameAr": "لحم بقري مقلي جاف",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mutton-masala",
+      "category": "beef-mutton",
+      "nameEn": "Mutton Masala",
+      "nameAr": "لحم ضأن ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1700,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "mutton-curry",
+      "category": "beef-mutton",
+      "nameEn": "Mutton Curry",
+      "nameAr": "لحم ضأن بالكاري",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 6,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-head",
+      "category": "seafood",
+      "nameEn": "Fish Head",
+      "nameAr": "رأس السمكة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1000,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-curry-seafood",
+      "category": "seafood",
+      "nameEn": "Fish Curry",
+      "nameAr": "كاري السمك",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 700,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fish-fry",
+      "category": "seafood",
+      "nameEn": "Fish Fry",
+      "nameAr": "مقلي السمك",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "Small",
+          "nameAr": "صغير",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        },
+        {
+          "nameEn": "Medium",
+          "nameAr": "وسط",
+          "priceHalalas": 600,
+          "calories": null,
+          "sortOrder": 1
+        },
+        {
+          "nameEn": "Large",
+          "nameAr": "كبير",
+          "priceHalalas": 800,
+          "calories": null,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "fish-masala",
+      "category": "seafood",
+      "nameEn": "Fish Masala",
+      "nameAr": "سمك ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "Small",
+          "nameAr": "صغير",
+          "priceHalalas": 1000,
+          "calories": null,
+          "sortOrder": 0
+        },
+        {
+          "nameEn": "Medium",
+          "nameAr": "وسط",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 1
+        },
+        {
+          "nameEn": "Large",
+          "nameAr": "كبير",
+          "priceHalalas": 1800,
+          "calories": null,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "slug": "squid-masala",
+      "category": "seafood",
+      "nameEn": "Squid Masala",
+      "nameAr": "الحبار ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "prawn-masala",
+      "category": "seafood",
+      "nameEn": "Prawn Masala",
+      "nameAr": "روبيان ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "camel-masala",
+      "category": "camel-rabbit-duck",
+      "nameEn": "Camel Masala",
+      "nameAr": "الجمل ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "rabbit-masala",
+      "category": "camel-rabbit-duck",
+      "nameEn": "Rabbit Masala",
+      "nameAr": "أرنب ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "duck-roast",
+      "category": "camel-rabbit-duck",
+      "nameEn": "Duck Roast",
+      "nameAr": "مشوي البط",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "veg-kuruma",
+      "category": "vegetarian",
+      "nameEn": "Veg Kuruma",
+      "nameAr": "كورما نباتي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chana-masala",
+      "category": "vegetarian",
+      "nameEn": "Chana Masala",
+      "nameAr": "شانا ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "green-peace-masala",
+      "category": "vegetarian",
+      "nameEn": "Green Peace Masala",
+      "nameAr": "السلام الأخضر ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "gravy",
+      "category": "vegetarian",
+      "nameEn": "Gravy",
+      "nameAr": "المرق",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "paneer-butter-masala",
+      "category": "vegetarian",
+      "nameEn": "Paneer Butter Masala",
+      "nameAr": "بانير زبدة ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "paneer-chilly",
+      "category": "vegetarian",
+      "nameEn": "Paneer Chilly",
+      "nameAr": "بانير تشيلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "gopi-chilly",
+      "category": "vegetarian",
+      "nameEn": "Gopi Chilly",
+      "nameAr": "جوبي تشيلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 6,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1000,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "gopi-masala",
+      "category": "vegetarian",
+      "nameEn": "Gopi Masala",
+      "nameAr": "جوبي ماسالا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 7,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1000,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fried-rice-veg",
+      "category": "fried-rice-noodles",
+      "nameEn": "Fried Rice Veg",
+      "nameAr": "أرز مقلي بالخضار",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fried-rice-chicken",
+      "category": "fried-rice-noodles",
+      "nameEn": "Fried Rice Chicken",
+      "nameAr": "دجاج أرز مقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fried-rice-beef",
+      "category": "fried-rice-noodles",
+      "nameEn": "Fried Rice Beef",
+      "nameAr": "لحم البقر الأرز المقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fried-rice-mutton",
+      "category": "fried-rice-noodles",
+      "nameEn": "Fried Rice Mutton",
+      "nameAr": "لحم ضأن أرز مقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fried-rice-egg",
+      "category": "fried-rice-noodles",
+      "nameEn": "Fried Rice Egg",
+      "nameAr": "بيضة أرز مقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "fried-rice-mix",
+      "category": "fried-rice-noodles",
+      "nameEn": "Fried Rice Mix",
+      "nameAr": "مزيج الأرز المقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "schezwan-fried-rice",
+      "category": "fried-rice-noodles",
+      "nameEn": "Schezwan Fried Rice",
+      "nameAr": "أرز شيزوان مقلي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 6,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "noodles-chicken",
+      "category": "fried-rice-noodles",
+      "nameEn": "Noodles Chicken",
+      "nameAr": "نودلز دجاج",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 7,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "noodles-beef",
+      "category": "fried-rice-noodles",
+      "nameEn": "Noodles Beef",
+      "nameAr": "نودلز لحم",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 8,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "noodles-mutton",
+      "category": "fried-rice-noodles",
+      "nameEn": "Noodles Mutton",
+      "nameAr": "نودلز لحم ضأن",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 9,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "noodles-egg",
+      "category": "fried-rice-noodles",
+      "nameEn": "Noodles Egg",
+      "nameAr": "بيضة نودلز",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 10,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "noodles-veg",
+      "category": "fried-rice-noodles",
+      "nameEn": "Noodles Veg",
+      "nameAr": "نودلز نباتية",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 11,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "noodles-mix",
+      "category": "fried-rice-noodles",
+      "nameEn": "Noodles Mix",
+      "nameAr": "مزيج الشعرية",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 12,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "kothu-porotta-chicken",
+      "category": "kothu-porotta",
+      "nameEn": "Kothu Porotta Chicken",
+      "nameAr": "دجاج كوتو بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "kothu-porotta-beef",
+      "category": "kothu-porotta",
+      "nameEn": "Kothu Porotta Beef",
+      "nameAr": "لحم البقر كوتو بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "kothu-porotta-mutton",
+      "category": "kothu-porotta",
+      "nameEn": "Kothu Porotta Mutton",
+      "nameAr": "لحم ضأن كوتو بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "kothu-porotta-mix",
+      "category": "kothu-porotta",
+      "nameEn": "Kothu Porotta Mix",
+      "nameAr": "مزيج كوتو بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1500,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "kothu-porotta-egg",
+      "category": "kothu-porotta",
+      "nameEn": "Kothu Porotta Egg",
+      "nameAr": "بيضة كوتو بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 1000,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "egg-porotta",
+      "category": "sandwich",
+      "nameEn": "Egg Porotta",
+      "nameAr": "بيض بوروتا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "shuk-shuka-jubin",
+      "category": "sandwich",
+      "nameEn": "Shuk Shuka Jubin",
+      "nameAr": "شوك شوكا جوبين",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 300,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "porotta-jubin",
+      "category": "sandwich",
+      "nameEn": "Porotta Jubin",
+      "nameAr": "بوروتا جوبين",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "egg-porotta-jubin",
+      "category": "sandwich",
+      "nameEn": "Egg Porotta Jubin",
+      "nameAr": "بيضة بوروتا جوبين",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 400,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "banana-fry",
+      "category": "snacks",
+      "nameEn": "Banana Fry",
+      "nameAr": "الموز فراي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 0,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "egg-vada",
+      "category": "snacks",
+      "nameEn": "Egg Vada",
+      "nameAr": "بيض فادا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 1,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "vada",
+      "category": "snacks",
+      "nameEn": "Vada",
+      "nameAr": "فادا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 2,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "ulli-vada",
+      "category": "snacks",
+      "nameEn": "Ulli Vada",
+      "nameAr": "أولي فادا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 3,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "parippu-vada",
+      "category": "snacks",
+      "nameEn": "Parippu Vada",
+      "nameAr": "باريبو فادا",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 4,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "chicken-roll",
+      "category": "snacks",
+      "nameEn": "Chicken Roll",
+      "nameAr": "رول دجاج",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 5,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "elanchi",
+      "category": "snacks",
+      "nameEn": "Elanchi",
+      "nameAr": "إلانشي",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 6,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "elayada",
+      "category": "snacks",
+      "nameEn": "Elayada",
+      "nameAr": "العيادة",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 7,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 200,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "sugeen",
+      "category": "snacks",
+      "nameEn": "Sugeen",
+      "nameAr": "سوجين",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 8,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "neyyappam",
+      "category": "snacks",
+      "nameEn": "Neyyappam",
+      "nameAr": "نيبابام",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 9,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": 100,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    },
+    {
+      "slug": "unniyappam",
+      "category": "snacks",
+      "nameEn": "Unniyappam",
+      "nameAr": "أونيبابام",
+      "descriptionEn": "",
+      "descriptionAr": "",
+      "imageUrl": null,
+      "cutoutUrl": null,
+      "cutoutWhole": false,
+      "isFeatured": false,
+      "isPopular": false,
+      "isAvailable": true,
+      "sortOrder": 10,
+      "source": "Menu board in the restaurant (photo, Apr 2026, supplied by the owner 3 Dec 2026)",
+      "variants": [
+        {
+          "nameEn": "",
+          "nameAr": "",
+          "priceHalalas": null,
+          "calories": null,
+          "sortOrder": 0
+        }
+      ]
+    }
+  ]
 }

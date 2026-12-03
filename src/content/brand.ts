@@ -32,14 +32,8 @@ const single = p("pepper-single", "A red bell pepper on black", "فلفلة رو
 const black = p("peppers-black", "Red peppers on black", "فلفل أحمر على خلفية سوداء");
 
 export const siteImages = {
-  hero: {
-    en: p("hero-home", "Red peppers catching the light on a dark table", "فلفل أحمر تحت الضوء على طاولة داكنة"),
-    ar: p("hero-home-rtl", "Red peppers catching the light on a dark table", "فلفل أحمر تحت الضوء على طاولة داكنة"),
-  },
-  /** Round photo in the white band under the home hero. */
-  band: redYellow,
-  /** Home "kitchen" section: large photo, inset photo, third (not shown, kept for the alt text order). */
-  kitchen: [flame, chopping, fire],
+  /** Home hero: shown in a tall framed panel, so a photo that fills a portrait crop. */
+  hero: { en: redYellow, ar: redYellow },
   cateringBand: fire,
   buffet: grill,
   pages: {
@@ -47,7 +41,7 @@ export const siteImages = {
     order: basket,
     contact: veg,
     meeting: market,
-    about: redYellow,
+    about: market,
     catering: fire,
     notFound: single,
   },

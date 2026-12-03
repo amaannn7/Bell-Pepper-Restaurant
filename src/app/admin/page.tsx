@@ -13,7 +13,7 @@ const LABELS: Record<string, string> = {
   phone: "Phone number",
   hours: "Opening hours",
   addressEn: "Street address (only the district, Al Badiah, is known)",
-  menu: "Menu: dishes, prices and photos (add them under Menu items)",
+  menu: "Menu: prices that could not be read from the board (Beef Curry, Beef Masala, Beef Fry, Unniyappam show \"price on request\"), and dish photos",
   socials: "Instagram, TikTok, Snapchat or other social links",
   "socials.facebook": "Facebook link",
   deliveryEnabled: "Whether you deliver yourselves",

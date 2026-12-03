@@ -4,7 +4,7 @@ Website for Bell Pepper Restaurant, Al Badiah, Riyadh: an animated bilingual (En
 site with the menu, a WhatsApp ordering cart, optional catering and meeting enquiries, and an admin
 dashboard for the restaurant.
 
-It is built on the same design system and code as its sister restaurant site, as a **separate project**:
+It shares its code base (cart, WhatsApp ordering, admin) with a sister restaurant site but has its own look, and is a **separate project**:
 its own repository, database, environment variables, image storage and Vercel project. Nothing here is
 shared with, or connected to, the other site.
 
@@ -13,17 +13,16 @@ shared with, or connected to, the other site.
 - **Admin:** `/admin` (menu, prices, photos, categories, restaurant details, website text, catering
   packages, reviews, gallery, enquiries inbox, admin users)
 
-> **Before launch:** the opening hours are placeholders (every day, 6 AM to midnight) and the menu is still
-> empty (the supplied menu-board photo is too small to read). Replace the hours under Admin → Restaurant
-> details and add dishes under Admin → Menu items. See `docs/01-research-and-plan.md`.
+> **Before launch:** the opening hours are placeholders (every day, 6 AM to midnight), and four dishes have no
+> price yet (see `docs/01-research-and-plan.md`). Fix both in the admin.
 
 ## Stack
 
 | Part | Choice |
 |---|---|
 | Framework | Next.js 16.4 (App Router, Cache Components), React 19.3, TypeScript |
-| Styling | Tailwind CSS 4, design tokens in `src/app/globals.css` (Bell Pepper red, yellow and black from the logo) |
-| Design | Clean modern restaurant layout: dark rounded photo cards for heroes, white cards on linen, pill navigation. Newsreader + DM Sans (Noto Naskh Arabic + Readex Pro in Arabic) |
+| Styling | Tailwind CSS 4, design tokens in `src/app/globals.css` (black, pepper red and board yellow) |
+| Design | Bell Pepper's own look from its logo and menu board: black, pepper red and board yellow; bold condensed capitals (Barlow Condensed + Barlow; Cairo in Arabic); red board-tag labels, square buttons, yellow menu-board panels |
 | Motion | Light CSS only: hero text rises on load, the hero photo settles from 106%, text fades in once, photos open from an inset frame, hover zooms (one shared IntersectionObserver), a reviews marquee. Motion for the cart, menus and dialogs. No scroll-jacking or smooth-scroll library. All off with reduced motion. |
 | Photos | Representative Unsplash stock photos of peppers and fresh produce, 3840px WebP through `next/image`; credits in `docs/photo-credits.md`. Not photos of Bell Pepper's dishes or premises. |
 | Data | PostgreSQL via Prisma 7 (`@prisma/adapter-pg`) |
@@ -92,7 +91,7 @@ Seed options: `SEED_RESET_SETTINGS=1` (restore restaurant details to the default
 | Default website text (EN + AR, editable in admin) | `src/content/defaults.ts` |
 | Interface labels (buttons, forms) | `src/i18n/dictionaries.ts` |
 | Colours and type | `src/app/globals.css`, `src/app/fonts.ts` |
-| Menu seed (empty: no menu is published) | `prisma/seed-data/menu.json` |
+| Menu seed (from the menu board) | `prisma/seed-data/menu.json`, built by `scripts/menu/build-menu.py` |
 | WhatsApp message builders (tested) | `src/lib/whatsapp.ts`, tests in `src/lib/__tests__` |
 | Opening-hours logic (Riyadh time, after-midnight closing) | `src/lib/hours.ts` |
 | Cart | `src/store/cart.tsx` (saved in the browser, re-priced against the live menu) |

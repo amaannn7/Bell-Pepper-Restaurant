@@ -27,7 +27,7 @@ export function SectionTitle({
     <div className={`flex flex-col gap-6 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"} ${className}`}>
       <div className={center ? "max-w-2xl" : "max-w-2xl"}>
         {eyebrow ? (
-          <p data-reveal className={`eyebrow mb-4 ${tone === "dark" ? "!text-sand" : ""}`}>
+          <p data-reveal className="eyebrow mb-4">
             {eyebrow}
           </p>
         ) : null}

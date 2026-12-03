@@ -5,7 +5,8 @@
 - [ ] Real opening hours (placeholder now: every day, 6 AM to midnight).
 - [x] Catering and buffet: not offered, both stay off.
 - [ ] Street address or landmark (only the district, Al Badiah, is known).
-- [ ] The menu with prices (a full-resolution photo of the menu board, or a delivery-app link) and dish photos.
+- [x] Menu: 100 dishes from the menu board.
+- [ ] Missing prices (Beef Curry, Beef Masala, Beef Fry, Unniyappam), Lunch dishes below the photo's edge, dish photos.
 - [ ] Takeaway / delivery: which are offered; delivery area and fee.
 - [ ] Social links (confirm whether Instagram @official_bellpepper is theirs).
 - [ ] Arabic brand name in copy: "مطعم أبراج المدينة" (logo) or "مطعم بيل بيبر" (menu board).

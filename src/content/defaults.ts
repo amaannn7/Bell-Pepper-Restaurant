@@ -28,12 +28,6 @@ export const contentDefaults: ContentDefault[] = [
     en: "Welcome to Bell\u00a0Pepper Restaurant",
     ar: "أهلاً بكم في مطعم أبراج المدينة",
   },
-  {
-    key: "home.intro.text", group: "Home: hero", label: "Large line in the white band under the hero", multiline: true,
-    en: "Bell Pepper Restaurant is in Al Badiah, Riyadh. See the full menu online, then come and visit us.",
-    ar: "مطعم أبراج المدينة لتقديم الوجبات في حي البديعة بالرياض. تصفّح القائمة كاملة على الموقع، ثم تفضّل بزيارتنا.",
-  },
-  { key: "home.hero.scrollLine", group: "Home: hero", label: "Line beside the round photo (links to About)", en: "Get to know Bell Pepper Restaurant.", ar: "تعرّف على مطعم أبراج المدينة." },
 
   // Home: how to order (photo section with three numbered notes)
   { key: "home.story.eyebrow", group: "Home: how to order", label: "Section label", en: "How to order", ar: "كيف تطلب" },
@@ -65,7 +59,7 @@ export const contentDefaults: ContentDefault[] = [
   { key: "home.featured.title", group: "Home: sections", label: "Featured dishes title", en: "From our kitchen", ar: "من مطبخنا" },
   { key: "home.featured.text", group: "Home: sections", label: "Featured dishes text", en: "A few dishes to begin with. The full menu has many more.", ar: "بعض الأطباق لتبدأ بها، وفي القائمة الكاملة المزيد." },
   { key: "home.categories.title", group: "Home: sections", label: "Menu categories title", en: "The Menu", ar: "قائمة الطعام" },
-  { key: "home.categories.text", group: "Home: sections", label: "Menu categories text", en: "Every section of our menu, from the first plate to the last.", ar: "كل أقسام قائمتنا، من الطبق الأول إلى الأخير." },
+  { key: "home.categories.text", group: "Home: sections", label: "Menu categories text", en: "Straight from the board in the restaurant: breakfast, biriyani, curries, fried rice, kothu porotta and snacks.", ar: "مباشرة من لوحة القائمة في المطعم: الفطور والبرياني والكاري والأرز المقلي وكوتو بوروتا والوجبات الخفيفة." },
   { key: "home.gallery.title", group: "Home: sections", label: "Gallery title", en: "A splash of colour", ar: "لمسة من الألوان" },
   { key: "home.reviews.title", group: "Home: sections", label: "Reviews title", en: "Guests' words", ar: "كلمات ضيوفنا" },
   { key: "home.reviews.empty", group: "Home: sections", label: "Text when no reviews are added", en: "See what guests say about us on Google Maps.", ar: "اطّلع على آراء ضيوفنا في خرائط جوجل." },

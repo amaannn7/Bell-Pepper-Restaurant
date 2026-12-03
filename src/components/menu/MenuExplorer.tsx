@@ -27,9 +27,11 @@ function fold(s: string) {
 
 /** Each kind of section gets its own structure, so the long menu does not repeat one card shape. */
 const LIST_SECTIONS = new Set(["rice", "bread", "desserts", "beverages", "mojitos"]);
-function layoutFor(slug: string): "spotlight" | "list" | "cards" {
-  if (slug === "featured" || slug === "popular") return "spotlight";
-  return LIST_SECTIONS.has(slug) ? "list" : "cards";
+function layoutFor(s: Section): "board" | "spotlight" | "list" | "cards" {
+  // Sections without any dish photo are shown like the restaurant's yellow menu board.
+  if (!s.items.some((i) => i.imageUrl)) return "board";
+  if (s.slug === "featured" || s.slug === "popular") return "spotlight";
+  return LIST_SECTIONS.has(s.slug) ? "list" : "cards";
 }
 
 export function MenuExplorer({ locale, dict, menu, note }: { locale: Locale; dict: Dictionary; menu: CategoryData[]; note?: string }) {
@@ -154,7 +156,7 @@ export function MenuExplorer({ locale, dict, menu, note }: { locale: Locale; dic
       {/* Sticky tools: pill category tabs and search in one solid white bar. On phones and tablets the
           search box opens from a button at the end of the tab row, so the bar stays one row high. */}
       <div data-menu-tools className="sticky top-[5.5rem] z-30 mt-4 px-3 sm:px-4 lg:top-[6.25rem] [html[data-menu-open]_&]:hidden">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-2 rounded-[26px] bg-card p-1.5 shadow-[0_10px_30px_rgb(22_18_15/0.10)] ring-1 ring-hair sm:p-2 lg:flex-row lg:items-center lg:rounded-full">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-2 rounded-[12px] border-2 border-ink bg-card p-1.5 shadow-[4px_4px_0_var(--color-ink)] sm:p-2 lg:flex-row lg:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-1">
           <MenuTabs tabs={tabItems} active={q ? "" : current?.slug ?? ""} onSelect={select} label={dict.menu.categories} />
             <button
@@ -183,7 +185,7 @@ export function MenuExplorer({ locale, dict, menu, note }: { locale: Locale; dic
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={dict.menu.searchPlaceholder}
-              className="input !min-h-11 !rounded-full !border-transparent !bg-linen !ps-11 !pe-10"
+              className="input !min-h-11 !rounded-[8px] !border-transparent !bg-linen !ps-11 !pe-10"
               autoComplete="off"
             />
             {query ? (
@@ -227,7 +229,60 @@ export function MenuExplorer({ locale, dict, menu, note }: { locale: Locale; dic
               {s.description ? <p className="max-w-[44ch] text-muted md:text-end">{s.description}</p> : null}
             </header>
 
-            {layoutFor(s.slug) === "spotlight" ? (
+            {layoutFor(s) === "board" ? (
+              /* Menu-board style: yellow panel, both languages like the printed board, dotted leaders */
+              <ul className="board grid border-2 border-ink px-4 py-3 shadow-[6px_6px_0_var(--color-ink)] sm:px-8 md:grid-cols-2 md:gap-x-12 md:py-5">
+                {s.items.map((item) => {
+                  const low = lowestPrice(item.variants);
+                  const added = flash === item.id;
+                  const count = inCart.get(item.id) ?? 0;
+                  const other = locale === "ar" ? item.nameEn : item.nameAr;
+                  const sizes = item.variants.length > 1 ? item.variants.map((v) => `${name(v)} ${v.priceHalalas != null ? formatPrice(v.priceHalalas, locale) : ""}`.trim()).join(" · ") : "";
+                  const priceText = low == null ? dict.common.priceOnRequest : `${item.variants.length > 1 ? `${dict.common.from} ` : ""}${formatPrice(low, locale)}`;
+                  const desc = locale === "ar" && item.descriptionAr ? item.descriptionAr : item.descriptionEn;
+                  return (
+                    <li key={item.id} className="board-rule flex items-center gap-3 border-b py-3.5 last:border-b-0 sm:gap-4 md:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-2">
+                          <h3 className="font-dish min-w-0 text-[1.15rem] leading-tight text-ink sm:text-[1.25rem]">
+                            <button type="button" onClick={() => setSheet(item)} className="text-start hover:text-tag">
+                              {name(item)}
+                            </button>
+                          </h3>
+                          {count > 0 ? (
+                            <span className="action shrink-0 rounded-[3px] bg-ink px-1.5 py-0.5 text-[0.75rem] text-white" aria-label={`${count} ${dict.cart.items}`}>
+                              ×{count}
+                            </span>
+                          ) : null}
+                          <span className="board-rule hidden min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted sm:block" aria-hidden />
+                          <span className={`hidden shrink-0 tabular-nums sm:inline ${low == null ? "text-[0.875rem] font-semibold text-ink/70" : "font-display text-[1.2rem] leading-none"}`}>{priceText}</span>
+                        </div>
+                        {other ? (
+                          <p lang={locale === "ar" ? "en" : "ar"} dir={locale === "ar" ? "ltr" : "rtl"} className={`mt-0.5 text-[0.875rem] text-ink/65 ${locale === "ar" ? "text-end" : "text-start"}`}>
+                            {other}
+                          </p>
+                        ) : null}
+                        {desc ? <p className="mt-0.5 line-clamp-1 text-[0.875rem] text-ink/70">{desc}</p> : null}
+                        {sizes ? <p className="mt-0.5 text-[0.8125rem] font-medium text-ink/75">{sizes}</p> : null}
+                        <p className={`mt-1 sm:hidden ${low == null ? "text-[0.875rem] font-semibold text-ink/70" : "font-display text-[1.15rem] leading-none"}`}>{priceText}</p>
+                      </div>
+                      {item.isAvailable ? (
+                        <button
+                          type="button"
+                          onClick={() => quickAdd(item)}
+                          className={`grid h-11 w-11 shrink-0 place-items-center rounded-[6px] transition-colors ${added ? "bg-tag text-white" : "bg-ink text-white hover:bg-tag"}`}
+                          aria-label={`${dict.menu.add}: ${name(item)}`}
+                        >
+                          {added ? <IconCheck size={17} /> : <IconPlus size={17} />}
+                        </button>
+                      ) : (
+                        <span className="meta shrink-0">{dict.common.unavailable}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : layoutFor(s) === "spotlight" ? (
               /* Featured / Popular: tall photo cards with the details over the photo */
               <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {s.items.map((item, ii) => {
@@ -271,7 +326,7 @@ export function MenuExplorer({ locale, dict, menu, note }: { locale: Locale; dic
                   );
                 })}
               </ul>
-            ) : layoutFor(s.slug) === "list" ? (
+            ) : layoutFor(s) === "list" ? (
               /* Rice, bread, desserts, drinks: a printed-menu style list with dotted leaders */
               <ul className="card grid px-4 py-2 sm:px-8 md:grid-cols-2 md:gap-x-12 md:py-4">
                 {s.items.map((item) => {
