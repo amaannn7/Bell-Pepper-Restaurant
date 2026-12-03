@@ -14,7 +14,7 @@ import path from "node:path";
 
 /** Section photos: output name -> Pexels photo id. */
 export const SITE = {
-  "hero-home": "28674660", // mutton biryani and a cup of curry on black (mirrored for English, below)
+  "hero-porotta": "9609857", // grilled porottas on a dark cloth (mirrored for Arabic, below)
   "porotta-chicken": "10810650", // porotta with chicken curry and onions
   "band-biryani": "9738983", // biryani on a plate with lemon
   "kitchen-frying": "37805340", // street cook frying banana fritters in a kadai
@@ -101,15 +101,16 @@ const save = (input, max, quality, file) =>
 fs.mkdirSync("public/images/site", { recursive: true });
 fs.mkdirSync("public/images/menu", { recursive: true });
 for (const [name, id] of Object.entries(SITE)) {
-  if (name === "hero-home") continue;
+  if (name === "hero-porotta") continue;
   const info = await save(src(id), 3840, 86, `public/images/site/${name}.webp`);
   console.log("site", name, info.width, "x", info.height, Math.round(info.size / 1024) + "KB");
 }
-// The home hero needs the food on the side away from the headline: the original has it on the left,
-// which suits Arabic (headline on the right); English uses a mirrored copy.
-const hero = (flop) => sharp(src(SITE["hero-home"])).rotate().flop(flop).resize(3840, 3840, { fit: "inside", withoutEnlargement: true }).webp({ quality: 86, effort: 5 });
-await hero(true).toFile("public/images/site/hero-home.webp");
-await hero(false).toFile("public/images/site/hero-home-rtl.webp");
+// The home hero keeps the porottas on the right, away from the English headline (left). Arabic reads
+// from the right, so the Arabic page uses a mirrored copy. (Hero files get a new name whenever the photo
+// changes: browsers cache optimised images for a year, so reusing a name would keep showing the old one.)
+const hero = (flop) => sharp(src(SITE["hero-porotta"])).rotate().flop(flop).resize(3840, 3840, { fit: "inside", withoutEnlargement: true }).webp({ quality: 86, effort: 5 });
+await hero(false).toFile("public/images/site/hero-porotta.webp");
+await hero(true).toFile("public/images/site/hero-porotta-rtl.webp");
 
 for (const [slug, id] of Object.entries(DISHES)) {
   const info = await save(src(id), 1600, 82, `public/images/menu/${slug}.webp`);
@@ -118,6 +119,6 @@ for (const [slug, id] of Object.entries(DISHES)) {
 
 // Social sharing image (1200 x 630): the hero photo, darkened, with the official logo.
 const logo = await sharp("public/brand/logo-full.png").resize({ width: 820 }).toBuffer();
-const bg = await sharp(src(SITE["hero-home"])).rotate().resize(1200, 630, { fit: "cover", position: "centre" }).modulate({ brightness: 0.5 }).toBuffer();
+const bg = await sharp(src(SITE["hero-porotta"])).rotate().resize(1200, 630, { fit: "cover", position: "centre" }).modulate({ brightness: 0.5 }).toBuffer();
 await sharp(bg).composite([{ input: logo, gravity: "centre" }]).jpeg({ quality: 86 }).toFile("public/og-image.jpg");
 console.log("og-image done");

@@ -16,17 +16,16 @@ export type ContentDefault = {
 
 export const contentDefaults: ContentDefault[] = [
   // Home: hero
-  { key: "home.hero.eyebrow", group: "Home: hero", label: "Small line above the title", en: "Al Badiah, Riyadh", ar: "البديعة، الرياض" },
+  { key: "home.hero.eyebrow", group: "Home: hero", label: "Small line above the title", en: "Bell\u00a0Pepper Restaurant · Al Badiah, Riyadh", ar: "مطعم أبراج المدينة · البديعة، الرياض" },
   {
     key: "home.hero.intro", group: "Home: hero", label: "Introduction", multiline: true,
-    en: "Explore the menu, plan your order and find us in Al Badiah, Riyadh.",
-    ar: "تصفّح القائمة وجهّز طلبك، وزورنا في حي البديعة بالرياض.",
+    en: "From appam and dosa at breakfast to biryani, kothu porotta and fried rice. Send your order on WhatsApp, or visit us in Al Badiah.",
+    ar: "من الأبام والدوسا على الفطور إلى البرياني وكوتو بوروتا والأرز المقلي. أرسل طلبك عبر واتساب، أو زورنا في حي البديعة.",
   },
   {
     key: "home.hero.title", group: "Home: hero", label: "Main headline",
-    // Non-breaking space keeps "Bell Pepper" on one line.
-    en: "Welcome to Bell\u00a0Pepper Restaurant",
-    ar: "أهلاً بكم في مطعم أبراج المدينة",
+    en: "Porotta, biryani & curries, one message away",
+    ar: "بوروتا وبرياني وكاري، على بُعد رسالة واحدة",
   },
   {
     key: "home.intro.text", group: "Home: hero", label: "Large line in the white band under the hero", multiline: true,

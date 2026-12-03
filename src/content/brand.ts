@@ -42,8 +42,8 @@ const idliVada = p("idli-vada", "Idli, vada, sambar and coffee on a banana leaf"
 
 export const siteImages = {
   hero: {
-    en: p("hero-home", "Biryani in a steel pot with a cup of curry", "برياني في قدر معدني مع كوب من الكاري"),
-    ar: p("hero-home-rtl", "Biryani in a steel pot with a cup of curry", "برياني في قدر معدني مع كوب من الكاري"),
+    en: p("hero-porotta", "Freshly grilled porottas on a dark cloth", "خبز بوروتا مشوي على قماش داكن"),
+    ar: p("hero-porotta-rtl", "Freshly grilled porottas on a dark cloth", "خبز بوروتا مشوي على قماش داكن"),
   },
   /** Round photo in the white band under the home hero. */
   band: biryani,

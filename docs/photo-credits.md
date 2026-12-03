@@ -10,7 +10,7 @@ How they were made: `node scripts/assets/stock-images.mjs <originals-dir>` saves
 
 | File | Photo | Source |
 |---|---|---|
-| `hero-home.webp` (mirrored), `hero-home-rtl.webp` | mutton biryani and a cup of curry on black (mirrored for English, below) | https://www.pexels.com/photo/28674660/ |
+| `hero-porotta.webp`, `hero-porotta-rtl.webp` (mirrored) | grilled porottas on a dark cloth | https://www.pexels.com/photo/9609857/ |
 | `porotta-chicken.webp` | porotta with chicken curry and onions | https://www.pexels.com/photo/10810650/ |
 | `band-biryani.webp` | biryani on a plate with lemon | https://www.pexels.com/photo/9738983/ |
 | `kitchen-frying.webp` | street cook frying banana fritters in a kadai | https://www.pexels.com/photo/37805340/ |
