@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+
+/*
+ * Bell Pepper design system: the same clean modern restaurant layout as the sister site, in the
+ * Bell Pepper colours taken from the official logo (pepper red #ED0609, yellow #F9E206, black).
+ * Light linen page, dark photo cards for heroes and feature bands, yellow accent pills, red labels,
+ * Newsreader display serif with DM Sans; Noto Naskh Arabic + Readex Pro in Arabic.
+ * Token names are kept from the shared design system (sand = the accent, bronze = small labels), so
+ * every component keeps its exact styling; only the values below are Bell Pepper's.
+ */
+@theme {
+  /* Light page */
+  --color-linen: #f4efe8;
+  --color-paper: #fbf8f4;
+  --color-card: #ffffff;
+  --color-stone: #e7dfd4;
+  --color-hair: #e3dacd;
+  --color-ink: #16120f;
+  --color-ink-2: #211b17;
+  --color-ink-3: #2c2420;
+  --color-muted: #6b6158;
+  /* Pepper red, deepened from the logo red for small text on light grounds (5.2:1 on linen). */
+  --color-bronze: #c4070b;
+  /* Logo yellow: accent pills (ink text, 14:1) and labels on dark cards. */
+  --color-sand: #f9de1f;
+  --color-sand-2: #e0ad00;
+  --color-sand-hover: #fbe866;
+  /* Logo red as drawn, for large accents only. */
+  --color-pepper: #ed0609;
+  --color-maroon: #8a0508;
+  --color-ok: #3f7a4a;
+  --color-danger: #b4402c;
+
+  /* Legacy names still used by the admin (dark theme) */
+  --color-ivory: #f3ede4;
+  --color-line: #3a312a;
+  --color-gold: #f9de1f;
+  --color-gold-soft: #fbe866;
+
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-dmsans), "Helvetica Neue", Arial, sans-serif;
+  --font-display-ar: var(--font-naskh), var(--font-newsreader), "Geeza Pro", serif;
+  --font-sans-ar: var(--font-readex), var(--font-dmsans), "Geeza Pro", Tahoma, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-site: 1280px;
+  --radius-card: 24px;
+}
+
+:root {
+  --hdr-h: 4.75rem;
+  /* Form field colours (light by default; .theme-dark switches them) */
+  --field-bg: #ffffff;
+  --field-border: #ddd3c6;
+  --field-border-hover: #c8bba9;
+  --field-text: #16120f;
+  --field-placeholder: #9a8f84;
+  --field-focus: #16120f;
+}
+.theme-dark {
+  /* Light-page colours re-tuned for the dark admin (muted text and labels stay readable). */
+  --color-muted: #a89c8d;
+  --color-bronze: #f9de1f;
+  --color-hair: #3a312a;
+  --field-bg: #211b17;
+  --field-border: #3a312a;
+  --field-border-hover: #52463c;
+  --field-text: #f3ede4;
+  --field-placeholder: #8a7e72;
+  --field-focus: #f9de1f;
+}
+
+/* ---------- Base ---------- */
+html {
+  overflow-x: clip;
+  background: var(--color-linen);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  background: var(--color-linen);
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+/* Admin: dark theme. Unlayered like the body rule above, and more specific, so it wins. */
+html:has(body.theme-dark),
+body.theme-dark {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+[dir="rtl"] body,
+:lang(ar) {
+  font-family: var(--font-sans-ar);
+}
+::selection {
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+.theme-dark :focus-visible,
+.on-dark :focus-visible {
+  outline-color: var(--color-sand);
+}
+
+/* ---------- Type ---------- */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  [dir="rtl"] & {
+    font-family: var(--font-display-ar);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}
+@utility font-dish {
+  font-family: var(--font-display);
+  font-weight: 500;
+  [dir="rtl"] & {
+    font-family: var(--font-display-ar);
+    font-weight: 600;
+  }
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+  [dir="rtl"] & {
+    font-family: var(--font-sans-ar);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+@utility action {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 500;
+  [dir="rtl"] & {
+    font-family: var(--font-sans-ar);
+  }
+}
+@utility meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.text-hero {
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  line-height: 1.04;
+}
+.text-display {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  line-height: 1.08;
+}
+.text-title {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+}
+[dir="rtl"] .text-hero,
+[dir="rtl"] .text-display,
+[dir="rtl"] .text-title {
+  line-height: 1.45;
+}
+.measure {
+  max-width: 58ch;
+}
+
+@layer components {
+  /* ---------- Buttons (pills) ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.2s ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn-sand,
+  .btn-gold {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+  .btn-sand:hover,
+  .btn-gold:hover {
+    background: var(--color-sand-hover);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: var(--color-ink-3);
+  }
+  .btn-outline {
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ghost,
+  .btn-line {
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #fff;
+  }
+  .btn-ghost:hover,
+  .btn-line:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-maroon {
+    background: var(--color-maroon);
+    color: #fff;
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.4s var(--ease-out-expo);
+  }
+  [dir="rtl"] .link-underline {
+    background-position: 100% 100%;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+  }
+  .dark-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-ink);
+    color: #fff;
+    border-radius: 28px;
+  }
+  /* Phones: text spans the width, so darken from the bottom up; wider screens: from the text side. */
+  .photo-scrim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(12 9 7 / 0.92) 0%, rgb(12 9 7 / 0.82) 55%, rgb(12 9 7 / 0.45) 100%);
+  }
+  @media (min-width: 768px) {
+    .photo-scrim::after {
+      background: linear-gradient(90deg, rgb(12 9 7 / 0.88) 0%, rgb(12 9 7 / 0.55) 45%, rgb(12 9 7 / 0.15) 100%);
+    }
+    [dir="rtl"] .photo-scrim::after {
+      background: linear-gradient(270deg, rgb(12 9 7 / 0.88) 0%, rgb(12 9 7 / 0.55) 45%, rgb(12 9 7 / 0.15) 100%);
+    }
+  }
+  .glass {
+    background: rgb(28 22 18 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  /* ---------- Forms ---------- */
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: inherit;
+    opacity: 0.85;
+  }
+  .input {
+    width: 100%;
+    min-width: 0; /* lets fields shrink inside grids on narrow phones */
+    min-height: 3rem;
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    color: var(--field-text);
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+  }
+  .input::placeholder {
+    color: var(--field-placeholder);
+  }
+  .input:hover {
+    border-color: var(--field-border-hover);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--field-focus);
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  select.input {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.2rem) 1.3rem, calc(100% - 0.85rem) 1.3rem;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    padding-inline-end: 2.4rem;
+  }
+  [dir="rtl"] select.input {
+    background-position: 1.2rem 1.3rem, 0.85rem 1.3rem;
+  }
+  /* Admin: grid items may shrink below their content width, so long names, file inputs and wide
+     rows never push a page wider than the phone screen. */
+  .theme-dark main .grid > * {
+    min-width: 0;
+  }
+  /* Admin: checkboxes and radios big enough to tap. */
+  .theme-dark input[type="checkbox"],
+  .theme-dark input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+  .theme-dark input[type="date"].input,
+  .theme-dark input[type="time"].input {
+    color-scheme: dark;
+  }
+  .field-error {
+    font-size: 0.875rem;
+    color: var(--color-danger);
+  }
+  .theme-dark .field-error {
+    color: #f0a08e;
+  }
+
+  .plate-shadow {
+    filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.25));
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Motion (light, CSS only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 0.8s var(--ease-out-expo);
+  }
+  html.js [data-reveal].is-in,
+  html.js.reveal-fallback [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  /* Photos: open from a slightly inset frame as they appear (image scale max 108%). */
+  html.js [data-reveal="photo"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(6% 6% 6% 6% round 24px);
+    transition: clip-path 1.1s var(--ease-out-expo);
+  }
+  html.js [data-reveal="photo"] img {
+    transform: scale(1.08);
+    transition: transform 1.4s var(--ease-out-expo);
+  }
+  html.js [data-reveal="photo"].is-in,
+  html.js.reveal-fallback [data-reveal="photo"] {
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+  html.js [data-reveal="photo"].is-in img,
+  html.js.reveal-fallback [data-reveal="photo"] img {
+    transform: none;
+  }
+  .rise {
+    animation: rise 0.9s var(--ease-out-expo) backwards;
+  }
+  .rise-fade {
+    animation: rise-fade 0.9s var(--ease-out-expo) backwards;
+  }
+  .hero-zoom {
+    animation: hero-zoom 2.2s var(--ease-out-expo) backwards;
+  }
+  /* Hover: card photos scale gently (sources are 4K, so they stay crisp). */
+  .zoom-on-hover img {
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .group:hover .zoom-on-hover img {
+    transform: scale(1.05);
+  }
+  /* Testimonials marquee */
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 70s) linear infinite;
+  }
+  .marquee-reverse .marquee-track {
+    animation-direction: reverse;
+  }
+  [dir="rtl"] .marquee-track {
+    animation-name: marquee-rtl;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:active .marquee-track,
+  .marquee:has(:focus-visible) .marquee-track,
+  .marquee:has([aria-expanded="true"]) .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(22px);
+  }
+}
+@keyframes rise-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}

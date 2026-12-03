@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { getContent, getSettings, t } from "@/lib/data";
+import { alt, siteImages } from "@/content/brand";
+import { WhatsAppPending } from "@/components/forms/WhatsAppPending";
+import { pageMetadata } from "@/lib/seo";
+import { PageHero } from "@/components/site/PageHero";
+import { MeetingForm } from "@/components/forms/MeetingForm";
+import { IconCalendar, IconUsers, IconWhatsApp } from "@/components/ui/Icons";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/book-meeting">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const settings = await getSettings();
+  return pageMetadata({
+    locale: lang,
+    path: "/book-meeting",
+    title: lang === "ar" ? "احجز استشارة ضيافة" : "Book a Catering Consultation",
+    description:
+      lang === "ar"
+        ? `اطلب اجتماعاً أو مكالمة مع ${settings.nameAr} لمناقشة طلبات الضيافة الكبيرة. يؤكد المطعم الموعد عبر واتساب.`
+        : `Ask for a meeting or call with ${settings.nameEn} to discuss a large catering order. The restaurant confirms the time on WhatsApp.`,
+    index: settings.cateringEnabled,
+  });
+}
+
+export default async function MeetingPage({ params }: PageProps<"/[lang]/book-meeting">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = getDictionary(lang);
+  const [content, settings] = await Promise.all([getContent(), getSettings()]);
+  const photo = siteImages.pages.meeting;
+  const steps =
+    lang === "ar"
+      ? [
+          { Icon: IconCalendar, title: "اختر الموعد", text: "حدد التاريخ والوقت المناسبين لك." },
+          { Icon: IconWhatsApp, title: "أرسل الطلب", text: "تصل التفاصيل إلى المطعم عبر واتساب." },
+          { Icon: IconUsers, title: "نؤكد معك", text: "يتواصل معك المطعم لتأكيد الموعد." },
+        ]
+      : [
+          { Icon: IconCalendar, title: "Pick a time", text: "Choose the date and time that suits you." },
+          { Icon: IconWhatsApp, title: "Send the request", text: "Your details reach the restaurant on WhatsApp." },
+          { Icon: IconUsers, title: "We confirm", text: "The restaurant contacts you to confirm the meeting." },
+        ];
+  return (
+    <>
+      <PageHero eyebrow={dict.nav.meeting} title={t(content, "meeting.title", lang)} text={t(content, "meeting.text", lang)} image={photo.src} imageAlt={alt(photo, lang)} compact />
+      <section className="pb-24 pt-20 lg:pb-28 lg:pt-28">
+        <div className="mx-auto grid max-w-[var(--container-site)] gap-12 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <ol className="grid content-start gap-3">
+            {steps.map(({ Icon, title, text }, i) => (
+              <li key={title} className="card flex gap-5 p-6">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-linen text-ink">
+                  <Icon size={20} />
+                </span>
+                <div>
+                  <p className="eyebrow">0{i + 1}</p>
+                  <h2 className="font-dish mt-1 text-[1.35rem] text-ink">{title}</h2>
+                  <p className="mt-1 text-muted">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="card p-6 sm:p-10">
+            {settings.whatsapp ? (
+              <MeetingForm locale={lang} dict={dict} whatsapp={settings.whatsapp} />
+            ) : (
+              <WhatsAppPending text={dict.common.whatsappSoon} directions={{ href: settings.mapsUrl, label: dict.common.directions }} />
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
