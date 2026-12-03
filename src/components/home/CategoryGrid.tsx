@@ -22,7 +22,7 @@ export function CategoryGrid({ eyebrow, title, text, cards }: { eyebrow: string;
     <section className="py-20 lg:py-28" aria-labelledby="categories-title">
       <div className="mx-auto max-w-[var(--container-site)] px-5 sm:px-8">
         <SectionTitle id="categories-title" eyebrow={eyebrow} title={title} text={text} />
-        <ul className={`mt-12 grid grid-cols-2 gap-3 sm:gap-4 ${bento ? "md:auto-rows-[190px] md:grid-cols-4 lg:auto-rows-[230px]" : "md:grid-cols-3 lg:grid-cols-4"}`}>
+        <ul className={`mt-12 grid grid-cols-2 gap-3 sm:gap-4 ${bento ? "md:auto-rows-[190px] md:grid-cols-4 lg:auto-rows-[230px]" : cards.length % 4 === 0 ? "md:grid-cols-4" : "md:grid-cols-3 lg:grid-cols-4"}`}>
           {cards.map((c, i) => {
             const big = bento && i === 0;
             return (

@@ -24,8 +24,8 @@ export const contentDefaults: ContentDefault[] = [
   },
   {
     key: "home.hero.title", group: "Home: hero", label: "Main headline",
-    en: "Porotta, biryani & curries, one message away",
-    ar: "بوروتا وبرياني وكاري، على بُعد رسالة واحدة",
+    en: "A taste of Kerala, right around the corner",
+    ar: "نكهة كيرالا، على مقربة منك",
   },
   {
     key: "home.intro.text", group: "Home: hero", label: "Large line in the white band under the hero", multiline: true,

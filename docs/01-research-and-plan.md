@@ -86,8 +86,8 @@ No photos of Bell Pepper's food or premises exist online. The site uses free Pex
 dishes that are on Bell Pepper's menu board (biryani, porotta, appam, dosa, idli, curries, fish fry,
 fried rice, noodles, kothu porotta...), for the section photos and as dish photos. They are
 representative, not the restaurant's own food; credits in `docs/photo-credits.md`, list in
-`src/content/brand.ts` and `scripts/assets/stock-images.mjs`. The home hero (grilled porottas) is mirrored
-for Arabic so the headline never sits on the food. The hero carousel is labelled "From the menu",
+`src/content/brand.ts` and `scripts/assets/stock-images.mjs`. The home hero (lamb biryani) is mirrored for
+Arabic so the headline never sits on the food. The hero carousel is labelled "From the menu",
 not "Signature dishes", because the restaurant has named no signature dishes.
 
 ### Copy

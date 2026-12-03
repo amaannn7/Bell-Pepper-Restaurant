@@ -14,12 +14,11 @@ import path from "node:path";
 
 /** Section photos: output name -> Pexels photo id. */
 export const SITE = {
-  "hero-porotta": "9609857", // grilled porottas on a dark cloth (mirrored for Arabic, below)
+  "hero-biryani": "36934941", // lamb biryani with raita on a warm table (mirrored for Arabic, below)
+  "porotta-grill": "9609857", // grilled porottas on a dark cloth
   "porotta-chicken": "10810650", // porotta with chicken curry and onions
-  "band-biryani": "9738983", // biryani on a plate with lemon
-  "kitchen-frying": "37805340", // street cook frying banana fritters in a kadai
-  "kitchen-porotta": "39833402", // a stack of porottas
-  "kitchen-fish": "37316378", // fish frying in an iron kadai
+  "chicken-biryani-bowl": "9609860", // chicken biryani with curry and raita in a steel bowl
+  "four-curries": "10508207", // four curries in steel bowls on dark wood
   "banana-leaf-meal": "14132112", // South Indian meal on a banana leaf
   "south-indian-breakfast": "35539315", // dosa, idli, chutneys, sambar on banana leaves
   "kerala-thali": "9557675", // rice, prawn curry, chicken, vegetables on a steel plate
@@ -101,16 +100,16 @@ const save = (input, max, quality, file) =>
 fs.mkdirSync("public/images/site", { recursive: true });
 fs.mkdirSync("public/images/menu", { recursive: true });
 for (const [name, id] of Object.entries(SITE)) {
-  if (name === "hero-porotta") continue;
+  if (name === "hero-biryani") continue;
   const info = await save(src(id), 3840, 86, `public/images/site/${name}.webp`);
   console.log("site", name, info.width, "x", info.height, Math.round(info.size / 1024) + "KB");
 }
-// The home hero keeps the porottas on the right, away from the English headline (left). Arabic reads
+// The home hero keeps the biryani on the right, away from the English headline (left). Arabic reads
 // from the right, so the Arabic page uses a mirrored copy. (Hero files get a new name whenever the photo
 // changes: browsers cache optimised images for a year, so reusing a name would keep showing the old one.)
-const hero = (flop) => sharp(src(SITE["hero-porotta"])).rotate().flop(flop).resize(3840, 3840, { fit: "inside", withoutEnlargement: true }).webp({ quality: 86, effort: 5 });
-await hero(false).toFile("public/images/site/hero-porotta.webp");
-await hero(true).toFile("public/images/site/hero-porotta-rtl.webp");
+const hero = (flop) => sharp(src(SITE["hero-biryani"])).rotate().flop(flop).resize(3840, 3840, { fit: "inside", withoutEnlargement: true }).webp({ quality: 86, effort: 5 });
+await hero(false).toFile("public/images/site/hero-biryani.webp");
+await hero(true).toFile("public/images/site/hero-biryani-rtl.webp");
 
 for (const [slug, id] of Object.entries(DISHES)) {
   const info = await save(src(id), 1600, 82, `public/images/menu/${slug}.webp`);
@@ -119,6 +118,6 @@ for (const [slug, id] of Object.entries(DISHES)) {
 
 // Social sharing image (1200 x 630): the hero photo, darkened, with the official logo.
 const logo = await sharp("public/brand/logo-full.png").resize({ width: 820 }).toBuffer();
-const bg = await sharp(src(SITE["hero-porotta"])).rotate().resize(1200, 630, { fit: "cover", position: "centre" }).modulate({ brightness: 0.5 }).toBuffer();
+const bg = await sharp(src(SITE["hero-biryani"])).rotate().resize(1200, 630, { fit: "cover", position: "centre" }).modulate({ brightness: 0.5 }).toBuffer();
 await sharp(bg).composite([{ input: logo, gravity: "centre" }]).jpeg({ quality: 86 }).toFile("public/og-image.jpg");
 console.log("og-image done");

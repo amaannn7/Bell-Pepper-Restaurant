@@ -10,12 +10,11 @@ How they were made: `node scripts/assets/stock-images.mjs <originals-dir>` saves
 
 | File | Photo | Source |
 |---|---|---|
-| `hero-porotta.webp`, `hero-porotta-rtl.webp` (mirrored) | grilled porottas on a dark cloth | https://www.pexels.com/photo/9609857/ |
+| `hero-biryani.webp`, `hero-biryani-rtl.webp` (mirrored) | lamb biryani with raita on a warm table (mirrored for Arabic, below) | https://www.pexels.com/photo/36934941/ |
+| `porotta-grill.webp` | grilled porottas on a dark cloth | https://www.pexels.com/photo/9609857/ |
 | `porotta-chicken.webp` | porotta with chicken curry and onions | https://www.pexels.com/photo/10810650/ |
-| `band-biryani.webp` | biryani on a plate with lemon | https://www.pexels.com/photo/9738983/ |
-| `kitchen-frying.webp` | street cook frying banana fritters in a kadai | https://www.pexels.com/photo/37805340/ |
-| `kitchen-porotta.webp` | a stack of porottas | https://www.pexels.com/photo/39833402/ |
-| `kitchen-fish.webp` | fish frying in an iron kadai | https://www.pexels.com/photo/37316378/ |
+| `chicken-biryani-bowl.webp` | chicken biryani with curry and raita in a steel bowl | https://www.pexels.com/photo/9609860/ |
+| `four-curries.webp` | four curries in steel bowls on dark wood | https://www.pexels.com/photo/10508207/ |
 | `banana-leaf-meal.webp` | South Indian meal on a banana leaf | https://www.pexels.com/photo/14132112/ |
 | `south-indian-breakfast.webp` | dosa, idli, chutneys, sambar on banana leaves | https://www.pexels.com/photo/35539315/ |
 | `kerala-thali.webp` | rice, prawn curry, chicken, vegetables on a steel plate | https://www.pexels.com/photo/9557675/ |

@@ -56,7 +56,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         href: href(lang, `/menu#${cat.slug}`),
         image: withPhoto?.imageUrl ?? null,
       };
-    });
+    })
+    // Home grid: sections with a photo only (the menu page lists them all), in the preferred order.
+    .filter((card, _, all) => card.image || all.filter((x) => x.image).length < 4)
+    .sort((a, b) => {
+      const rank = (slug: string) => {
+        const n = PLATE_PREFERENCES.homeOrder.indexOf(slug);
+        return n === -1 ? PLATE_PREFERENCES.homeOrder.length : n;
+      };
+      return rank(a.slug) - rank(b.slug);
+    })
+    // 12 sections fill the feature layout; otherwise show two full rows of four.
+    .filter((_, i, all) => all.length === 12 || i < Math.max(4, all.length - (all.length % 4)));
 
   // Hero carousel: one dish from each menu section (not the featured ones, which have their own section).
   const featuredSlugs = new Set(featured.slice(0, 6).map((i) => i.slug));

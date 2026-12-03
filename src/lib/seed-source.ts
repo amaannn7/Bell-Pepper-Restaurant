@@ -71,10 +71,32 @@ export function seedCategoriesData(): CategoryData[] {
 }
 
 /**
- * Reviews are added only by the restaurant, word for word, in Admin > Reviews. None were supplied for
- * Bell Pepper (Google Maps does not allow automated reading), so the home page links to Google instead.
+ * Google reviews of Bell Pepper Restaurant, word for word (typos and capitals as written), from screenshots
+ * of the Google Maps listing supplied by the owner on 4 Dec 2026. All seven are 5-star. Dates are left out
+ * because Google only shows relative ones ("a year ago"). More can be added in Admin > Reviews.
  */
-export const seedReviews: Omit<ReviewData, "id">[] = [];
+const g = (author: string, text: string): Omit<ReviewData, "id"> => ({ author, text, rating: 5, source: "Google", dateText: null, lang: "en" });
+export const seedReviews: Omit<ReviewData, "id">[] = [
+  g(
+    "Mary Ann Nerizon",
+    "Their Indian food is flavorful and delicious! I ate there with my Indian friends, and we requested to lessen the level of spiciness — everything still tasted amazing. The food portions are larger than those at other Indian restaurants I’ve tried here in Riyadh. The staff are friendly and approachable. The space is small, but I noticed that most of their customers prefer takeout rather than dining in.",
+  ),
+  g(
+    "Sohail Ahmadkk",
+    "I am from Pakistan, and I recently had the pleasure of dining at this Indian restaurant. The food was absolutely delicious — full of rich flavors and perfectly cooked. I was genuinely impressed by the taste.\n\nWhat stood out even more was the staff. They were incredibly respectful, kind, and welcoming. I have visited many restaurants, but I have never come across such polite and well-mannered workers. Their hospitality made me feel truly comfortable and appreciated.\n\nOverall, I had a wonderful experience, and I am very happy. I highly recommend this restaurant to anyone looking for great food and excellent service. I will definitely be coming back!",
+  ),
+  g(
+    "Muhamedalibabu Rajak",
+    "ONE OF THE BEST SOUTH INDIAN RESTAURANT IN RIYADH GOOD SERIVICE REASONABLE PRICE AND VARIETY OF TASTY SOUTH INDIAN FOOD AND THE TABLE SERVICE IS EXCELLENT THE MALLU GUYS WILL REALLY WIN YOUR HEART MUST VISIT ONCE AND ENJOY WITH FAMILY",
+  ),
+  g("Jane Fernandes", "Nostalgic food is a must try...highly recommended... Plus seafood, non-veg and biriyani are money's worth..."),
+  g("Sarath Ayyakutty", "Delicious food and good service\nFriendly atmosphere ❤️"),
+  g("Muhammed ansari NN", "When you dine here .. you feels like you are something"),
+  g(
+    "Faizal Mayyu",
+    "There are very few Malayali hotels in Riyadh that I haven't stayed at.\nSuch delicious food at reasonable prices is only available here ❤️👍",
+  ),
+];
 
 export function seedReviewsData(): ReviewData[] {
   return seedReviews.map((r, i) => ({ ...r, id: `review-${i}` }));

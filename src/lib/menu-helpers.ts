@@ -36,5 +36,23 @@ export function pickPlate(menu: CategoryData[], preferred: string[], used: Set<s
  *   category: { grills: ["mixed-grill"], drinks: ["fresh-lemon-mint"] }
  */
 export const PLATE_PREFERENCES = {
-  category: {} as Record<string, string[]>,
+  /**
+   * Order of the menu sections in the home page's photo grid (the first gets the big tile, the sixth the
+   * wide one). Sections not listed follow in menu order. The menu page keeps the menu's own order.
+   */
+  homeOrder: ["rice-biriyani", "breakfast", "chicken", "beef-mutton", "seafood", "kothu-porotta", "fried-rice-noodles", "vegetarian", "snacks", "hot-beverages", "sandwich"],
+  category: {
+    "hot-beverages": ["coffee", "tea"],
+    breakfast: ["masala-dosa", "appam", "puttu"],
+    // Not "Meals": the hero carousel and the home tile show a biryani for this section.
+    "rice-biriyani": ["chicken-biriyani", "mutton-biriyani", "beef-biriyani"],
+    chicken: ["butter-chicken", "chicken-chilly", "chicken-masala"],
+    "beef-mutton": ["mutton-masala", "beef-curry", "mutton-curry"],
+    seafood: ["fish-fry", "prawn-masala", "fish-masala"],
+    vegetarian: ["paneer-butter-masala", "gopi-chilly", "chana-masala"],
+    "fried-rice-noodles": ["noodles-chicken", "fried-rice-chicken"],
+    "kothu-porotta": ["kothu-porotta-chicken"],
+    sandwich: ["shuk-shuka-jubin"],
+    snacks: ["vada", "banana-fry"],
+  } as Record<string, string[]>,
 };

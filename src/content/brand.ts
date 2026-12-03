@@ -18,10 +18,9 @@ export const brand = {
 type Photo = { src: string; altEn: string; altAr: string };
 const p = (name: string, altEn: string, altAr: string): Photo => ({ src: `/images/site/${name}.webp`, altEn, altAr });
 
-const porotta = p("kitchen-porotta", "A stack of flaky porottas", "كومة من خبز البوروتا الطبقي");
-const frying = p("kitchen-frying", "Banana fritters frying in a kadai", "قلي فطائر الموز في مقلاة عميقة");
-const fishFrying = p("kitchen-fish", "Fish frying in an iron pan", "سمك يُقلى في مقلاة حديدية");
-const biryani = p("band-biryani", "A plate of biryani with lemon", "طبق برياني مع الليمون");
+const porotta = p("porotta-grill", "Freshly grilled porottas", "خبز بوروتا مشوي");
+const curries = p("four-curries", "Four curries in steel bowls", "أربعة أطباق كاري في أوعية معدنية");
+const biryani = p("chicken-biryani-bowl", "Chicken biryani with curry and raita", "برياني دجاج مع الكاري والرايتا");
 const leaf = p("banana-leaf-meal", "A South Indian meal served on a banana leaf", "وجبة جنوب هندية على ورقة موز");
 const breakfast = p("south-indian-breakfast", "Dosa, idli, chutneys and sambar on banana leaves", "دوسا وإدلي مع الصلصات والسامبار على أوراق الموز");
 const thali = p("kerala-thali", "Rice with prawn curry, chicken and vegetables on a steel plate", "أرز مع كاري الروبيان والدجاج والخضار في طبق معدني");
@@ -42,13 +41,13 @@ const idliVada = p("idli-vada", "Idli, vada, sambar and coffee on a banana leaf"
 
 export const siteImages = {
   hero: {
-    en: p("hero-porotta", "Freshly grilled porottas on a dark cloth", "خبز بوروتا مشوي على قماش داكن"),
-    ar: p("hero-porotta-rtl", "Freshly grilled porottas on a dark cloth", "خبز بوروتا مشوي على قماش داكن"),
+    en: p("hero-biryani", "Lamb biryani with raita", "برياني لحم مع الرايتا"),
+    ar: p("hero-biryani-rtl", "Lamb biryani with raita", "برياني لحم مع الرايتا"),
   },
   /** Round photo in the white band under the home hero. */
   band: biryani,
   /** Home "kitchen" section: large photo, inset photo, third (not shown, kept for the alt text order). */
-  kitchen: [frying, porotta, fishFrying],
+  kitchen: [thali, porotta, curries],
   cateringBand: leaf,
   buffet: sadya,
   pages: {
