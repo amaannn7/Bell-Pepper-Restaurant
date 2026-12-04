@@ -10,12 +10,15 @@ export function AdminForm({
   submitLabel = "Save changes",
   className = "",
   resetOnSuccess = false,
+  sticky = false,
 }: {
   action: (state: FormState, fd: FormData) => Promise<FormState>;
   children: (state: FormState) => ReactNode;
   submitLabel?: string;
   className?: string;
   resetOnSuccess?: boolean;
+  /** Keeps the save button in view at the bottom of the screen (for long forms). */
+  sticky?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, null);
   const ref = useRef<HTMLFormElement>(null);
@@ -38,12 +41,12 @@ export function AdminForm({
       className={`grid gap-5 ${className}`}
     >
       {state?.message ? (
-        <p role="status" className={`border px-4 py-3 text-[0.9375rem] ${state.ok ? "border-ok/50 bg-ok/10 text-ok" : "border-danger/50 bg-danger/10 text-danger"}`}>
+        <p role="status" className={`rounded-[12px] border px-4 py-3 text-[0.9375rem] ${state.ok ? "border-ok/50 bg-ok/10 text-ok" : "border-danger/50 bg-danger/10 text-danger"}`}>
           {state.message}
         </p>
       ) : null}
       {children(state)}
-      <div className="sticky bottom-0 -mx-1 flex items-center gap-4 border-t border-line bg-ink/95 px-1 py-4 backdrop-blur">
+      <div className={`flex items-center gap-4 ${sticky ? "sticky bottom-0 z-10 -mx-4 border-t border-line bg-ink/90 px-4 py-3 backdrop-blur sm:-mx-1 sm:px-1" : "pt-1"}`}>
         <button type="submit" className="btn btn-gold action" disabled={pending}>
           {pending ? "Saving..." : submitLabel}
         </button>

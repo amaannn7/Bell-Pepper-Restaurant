@@ -16,7 +16,7 @@ export default async function NewItem({ searchParams }: PageProps<"/admin/menu/n
   return (
     <div className="grid gap-6">
       <Link href="/admin/menu" className="action link-underline text-sand inline-flex min-h-11 items-center">
-        Back to menu
+        ← All dishes
       </Link>
       <h1 className="font-display text-3xl uppercase">Add dish</h1>
       <MenuItemEditor

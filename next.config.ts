@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { services } from "./src/content/services";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -9,6 +10,10 @@ const nextConfig: NextConfig = {
     qualities: [75, 85, 88, 90],
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
+  // Bell Pepper does not offer catering (src/content/services.ts): its admin screen goes to the overview.
+  async redirects() {
+    return services.catering ? [] : [{ source: "/admin/catering", destination: "/admin", permanent: false }];
   },
   async headers() {
     return [

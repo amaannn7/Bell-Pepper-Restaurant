@@ -44,7 +44,7 @@ export default async function Users({ searchParams }: PageProps<"/admin/users">)
           </li>
         ))}
       </ul>
-      <section className="border border-dashed border-line p-5">
+      <section className="rounded-[16px] border border-dashed border-line p-5 sm:p-6">
         <h2 className="font-display text-lg uppercase">New admin account</h2>
         <div className="mt-4">
           <CreateUserForm />

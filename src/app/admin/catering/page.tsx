@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
+import { services } from "@/content/services";
 import { db } from "@/lib/db";
 import { PackageEditor } from "@/components/admin/editors";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
@@ -12,6 +14,8 @@ export const metadata: Metadata = { title: "Catering packages" };
 
 export default async function CateringAdmin({ searchParams }: PageProps<"/admin/catering">) {
   await requireAdmin();
+  // Bell Pepper does not offer catering (src/content/services.ts), so this screen is not reachable.
+  if (!services.catering) redirect("/admin");
   const sp = await searchParams;
   const packages = await db().cateringPackage.findMany({ orderBy: { sortOrder: "asc" } });
   return (
@@ -36,7 +40,7 @@ export default async function CateringAdmin({ searchParams }: PageProps<"/admin/
           </div>
         </details>
       ))}
-      <section className="border border-dashed border-line p-5">
+      <section className="rounded-[16px] border border-dashed border-line p-5 sm:p-6">
         <h2 className="font-display text-lg uppercase">New package</h2>
         <div className="mt-4">
           <PackageEditor p={{ nameEn: "", nameAr: "", descriptionEn: "", descriptionAr: "", includesEn: "", includesAr: "", priceHalalas: null, priceNoteEn: "", priceNoteAr: "", minGuests: null, sortOrder: packages.length, isActive: true, imageUrl: null }} />

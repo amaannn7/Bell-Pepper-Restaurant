@@ -52,7 +52,7 @@ export default async function Categories({ searchParams }: PageProps<"/admin/cat
           </div>
         </details>
       ))}
-      <section className="border border-dashed border-line p-5">
+      <section className="rounded-[16px] border border-dashed border-line p-5 sm:p-6">
         <h2 className="font-display text-lg uppercase">New category</h2>
         <div className="mt-4">
           <CategoryEditor />

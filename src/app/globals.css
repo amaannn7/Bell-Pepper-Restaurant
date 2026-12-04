@@ -91,6 +91,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 /* Admin: dark theme. Unlayered like the body rule above, and more specific, so it wins. */
+/* Admin screens: the logo yellow is kept for buttons, the current page and links. Elsewhere the site
+   uses "sand" (also yellow for Bell Pepper) for secondary text, which made every admin label shout,
+   so inside the admin it is a quiet warm grey. */
+.admin-ui {
+  --color-sand: #cfc6ba;
+  --color-sand-hover: #ece5db;
+  --color-bronze: #cfc6ba;
+  /* The site's red and green are for light pages; lighter versions read well on the dark admin. */
+  --color-danger: #ef8a76;
+  --color-ok: #86cc94;
+}
+.admin-ui :focus-visible {
+  outline-color: var(--color-gold);
+}
+
 html:has(body.theme-dark),
 body.theme-dark {
   background: var(--color-ink);
@@ -212,14 +227,20 @@ body.theme-dark {
     opacity: 0.5;
     pointer-events: none;
   }
-  .btn-sand,
-  .btn-gold {
+  .btn-sand {
     background: var(--color-sand);
     color: var(--color-ink);
   }
-  .btn-sand:hover,
-  .btn-gold:hover {
+  .btn-sand:hover {
     background: var(--color-sand-hover);
+  }
+  /* Same colours as .btn-sand on the website; the admin keeps it yellow while its sand is neutral. */
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn-gold:hover {
+    background: var(--color-gold-soft);
   }
   .btn-dark {
     background: var(--color-ink);

@@ -22,8 +22,8 @@ export default async function GalleryAdmin() {
       </header>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {images.map((g) => (
-          <li key={g.id} className={`border border-line bg-ink-2/60 p-3 ${g.isActive ? "" : "opacity-60"}`}>
-            <div className="relative aspect-[4/3] overflow-hidden bg-ink-3">
+          <li key={g.id} className={`rounded-[16px] border border-line bg-ink-2/70 p-3 ${g.isActive ? "" : "opacity-60"}`}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-ink-3">
               <Image src={g.url} alt={g.altEn} fill sizes="400px" className="object-cover" />
             </div>
             <form action={updateGalleryImage} className="mt-3 grid gap-2">
@@ -31,11 +31,14 @@ export default async function GalleryAdmin() {
               <input name="altEn" defaultValue={g.altEn} aria-label="Description (English)" className="input !min-h-10 !py-1.5" />
               <input name="altAr" defaultValue={g.altAr} aria-label="Description (Arabic)" dir="rtl" lang="ar" className="input !min-h-10 !py-1.5" />
               <div className="flex items-center gap-3">
-                <input name="sortOrder" type="number" defaultValue={g.sortOrder} aria-label="Order" className="input !min-h-10 w-20 !py-1.5" />
+                <label className="flex items-center gap-2 text-[0.8125rem] text-muted">
+                  Order
+                  <input name="sortOrder" type="number" defaultValue={g.sortOrder} aria-label="Order" className="input !min-h-10 w-16 !px-3 !py-1.5" />
+                </label>
                 <label className="flex items-center gap-2 text-[0.9375rem] text-sand">
                   <input type="checkbox" name="isActive" defaultChecked={g.isActive} className="accent-[var(--color-gold)]" /> Shown
                 </label>
-                <button className="btn btn-line action ms-auto !min-h-10 !px-3">Save</button>
+                <button className="btn btn-line action ms-auto !min-h-10 !px-4">Save</button>
               </div>
             </form>
             <form action={deleteGalleryImage} className="mt-2">
@@ -47,7 +50,7 @@ export default async function GalleryAdmin() {
           </li>
         ))}
       </ul>
-      <section className="border border-dashed border-line p-5">
+      <section className="rounded-[16px] border border-dashed border-line p-5 sm:p-6">
         <h2 className="font-display text-lg uppercase">Add a photo</h2>
         <div className="mt-4">
           <GalleryUploader />

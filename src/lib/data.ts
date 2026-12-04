@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db, hasDatabase } from "./db";
+import { services } from "@/content/services";
 import {
   seedCategoriesData,
   seedContentMap,
@@ -103,8 +104,9 @@ export async function getSettings(): Promise<SiteSettingsData> {
     deliveryFeeHalalas: s.deliveryFeeHalalas,
     deliveryNoteEn: s.deliveryNoteEn,
     deliveryNoteAr: s.deliveryNoteAr,
-    buffetEnabled: s.buffetEnabled,
-    cateringEnabled: s.cateringEnabled,
+    // Services the restaurant does not offer stay off, whatever the database says (src/content/services.ts).
+    buffetEnabled: services.buffet && s.buffetEnabled,
+    cateringEnabled: services.catering && s.cateringEnabled,
     googleRating: s.googleRating,
     googleReviewCount: s.googleReviewCount,
     ratingCheckedOn: s.ratingCheckedOn,

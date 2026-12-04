@@ -75,7 +75,7 @@ export function ImageInput({
           {preview ? <img src={preview} alt="" className={`h-full w-full ${alpha ? "object-contain" : "object-cover"}`} /> : <span className="meta grid h-full place-items-center">No image</span>}
         </div>
         <div className="grid gap-2">
-          <input ref={input} type="file" name={name} accept="image/jpeg,image/png,image/webp,image/avif" onChange={onChange} className="text-[0.9375rem] text-sand file:me-3 file:cursor-pointer file:border file:border-line file:bg-ink-3 file:px-3 file:py-2 file:text-ivory" />
+          <input ref={input} type="file" name={name} aria-label={label} accept="image/jpeg,image/png,image/webp,image/avif" onChange={onChange} className="text-[0.9375rem] text-sand file:me-3 file:cursor-pointer file:border file:border-line file:bg-ink-3 file:px-3 file:py-2 file:text-ivory" />
           {removable && current ? (
             <label className="flex items-center gap-2 text-[0.9375rem] text-sand">
               <input type="checkbox" name={removeName} className="accent-[var(--color-gold)]" /> Remove current image

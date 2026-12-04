@@ -19,6 +19,7 @@ import { ImageInput } from "./ImageInput";
 import { VariantsEditor } from "./VariantsEditor";
 import { SelectField, TextArea, TextField } from "@/components/forms/Field";
 import type { DayHours, SiteSettingsData } from "@/lib/types";
+import { services } from "@/content/services";
 
 const err = (s: FormState, k: string) => s?.errors?.[k];
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -46,7 +47,7 @@ export type EditableItem = {
 
 export function MenuItemEditor({ item, categories }: { item: EditableItem; categories: { id: string; nameEn: string }[] }) {
   return (
-    <AdminForm action={saveMenuItem} submitLabel={item.id ? "Save dish" : "Add dish"}>
+    <AdminForm action={saveMenuItem} submitLabel={item.id ? "Save dish" : "Add dish"} sticky>
       {(s) => (
         <>
           {item.id ? <input type="hidden" name="id" value={item.id} /> : null}
@@ -132,7 +133,7 @@ const UNCONFIRMABLE = [
 export function SettingsEditor({ s: settings }: { s: SiteSettingsData }) {
   const hours = new Map<number, DayHours>(settings.hours.map((h) => [h.day, h]));
   return (
-    <AdminForm action={saveSettings} submitLabel="Save restaurant details">
+    <AdminForm action={saveSettings} submitLabel="Save restaurant details" sticky>
       {(s) => (
         <div className="grid gap-5 xl:grid-cols-2">
           <Panel title="Name and contact">
@@ -140,7 +141,7 @@ export function SettingsEditor({ s: settings }: { s: SiteSettingsData }) {
               <TextField id="nameEn" label="Restaurant name (English)" required defaultValue={settings.nameEn} error={err(s, "nameEn")} />
               <TextField id="nameAr" label="Restaurant name (Arabic)" required dir="rtl" lang="ar" defaultValue={settings.nameAr} error={err(s, "nameAr")} />
               <TextField id="phone" label="Phone (for calls)" dir="ltr" defaultValue={settings.phone} error={err(s, "phone")} hint="Hidden on the site while empty." />
-              <TextField id="whatsapp" label="WhatsApp number (orders and enquiries)" dir="ltr" defaultValue={settings.whatsapp ? `+${settings.whatsapp}` : ""} error={err(s, "whatsapp")} hint="All orders and enquiries are sent here. While empty, ordering and enquiry forms show a 'coming soon' note." />
+              <TextField id="whatsapp" label="WhatsApp (orders)" dir="ltr" defaultValue={settings.whatsapp ? `+${settings.whatsapp.replace(/^\+/, "")}` : ""} error={err(s, "whatsapp")} hint="Orders and messages from the website go here. While empty, ordering shows a 'coming soon' note." />
               <TextField id="email" label="Email (optional)" type="email" dir="ltr" defaultValue={settings.email ?? ""} error={err(s, "email")} className="sm:col-span-2" />
             </div>
           </Panel>
@@ -156,11 +157,11 @@ export function SettingsEditor({ s: settings }: { s: SiteSettingsData }) {
               {DAYS.map((d, i) => {
                 const h = hours.get(i) ?? { day: i, open: "", close: "", closed: false };
                 return (
-                  <div key={d} className="grid grid-cols-2 items-center gap-2 border-b border-line/60 pb-3 sm:grid-cols-[7rem_1fr_1fr_auto] sm:border-0 sm:pb-0">
-                    <span className="order-1 text-sand">{d}</span>
-                    <input name={`open-${i}`} type="time" defaultValue={h.open} className="input order-3 !min-h-11 !py-1.5 sm:order-2" aria-label={`${d} opening time`} />
-                    <input name={`close-${i}`} type="time" defaultValue={h.close} className="input order-4 !min-h-11 !py-1.5 sm:order-3" aria-label={`${d} closing time`} />
-                    <label className="order-2 flex min-h-11 items-center justify-end gap-2 text-[0.9375rem] text-sand sm:order-4 sm:justify-start">
+                  <div key={d} className="grid grid-cols-2 items-center gap-2 border-b border-line/60 pb-3 sm:grid-cols-[5.75rem_minmax(0,1fr)_minmax(0,1fr)_auto] sm:border-0 sm:pb-0">
+                    <span className="order-1 text-[0.9375rem] text-ivory">{d}</span>
+                    <input name={`open-${i}`} type="time" defaultValue={h.open} className="input order-3 !min-h-11 !px-3 !py-1.5 tabular-nums sm:order-2" aria-label={`${d} opening time`} />
+                    <input name={`close-${i}`} type="time" defaultValue={h.close} className="input order-4 !min-h-11 !px-3 !py-1.5 tabular-nums sm:order-3" aria-label={`${d} closing time`} />
+                    <label className="order-2 flex min-h-11 items-center justify-end gap-2 text-[0.875rem] text-sand sm:order-4 sm:justify-start">
                       <input type="checkbox" name={`closed-${i}`} defaultChecked={h.closed} className="accent-[var(--color-gold)]" /> Closed
                     </label>
                     {err(s, `hours-${i}`) ? <p className="field-error order-5 col-span-2 sm:col-span-4">{err(s, `hours-${i}`)}</p> : null}
@@ -176,9 +177,12 @@ export function SettingsEditor({ s: settings }: { s: SiteSettingsData }) {
             <TextField id="deliveryNoteEn" label="Delivery note (English, optional)" defaultValue={settings.deliveryNoteEn} placeholder="e.g. Delivery within Al Badiah only" />
             <TextField id="deliveryNoteAr" label="Delivery note (Arabic, optional)" dir="rtl" lang="ar" defaultValue={settings.deliveryNoteAr} />
           </Panel>
+          {services.buffet ? (
           <Panel title="Lunch buffet">
             <Check name="buffetEnabled" label="Show the lunch buffet section" hint="Fill in the days, prices and dishes under Website text > Buffet first." defaultChecked={settings.buffetEnabled} />
           </Panel>
+          ) : null}
+          {services.catering ? (
           <Panel title="Catering">
             <Check
               name="cateringEnabled"
@@ -187,6 +191,7 @@ export function SettingsEditor({ s: settings }: { s: SiteSettingsData }) {
               defaultChecked={settings.cateringEnabled}
             />
           </Panel>
+          ) : null}
           <Panel title="Social media" description="Paste full links. Empty fields are hidden on the site.">
             {(["instagram", "facebook", "tiktok", "snapchat", "x"] as const).map((k) => (
               <TextField key={k} id={`social-${k}`} label={k === "x" ? "X (Twitter)" : k[0].toUpperCase() + k.slice(1)} dir="ltr" defaultValue={settings.socials[k]} error={err(s, `social-${k}`)} placeholder="https://" />
@@ -219,15 +224,13 @@ export function SettingsEditor({ s: settings }: { s: SiteSettingsData }) {
 
 export function ContentEditor({ blocks }: { blocks: { key: string; label: string; en: string; ar: string; multiline: boolean }[] }) {
   return (
-    <AdminForm action={saveContent} submitLabel="Save text">
+    <AdminForm action={saveContent} submitLabel="Save text" sticky>
       {() => (
         <div className="grid gap-4">
           {blocks.map((b) => (
             <div key={b.key} className="grid gap-3 border-b border-line pb-5 md:grid-cols-2">
               <input type="hidden" name="key" value={b.key} />
-              <p className="meta md:col-span-2">
-                {b.label} <span className="opacity-60">({b.key})</span>
-              </p>
+              <p className="text-[0.875rem] text-sand md:col-span-2">{b.label}</p>
               {b.multiline ? (
                 <>
                   <textarea name={`en:${b.key}`} aria-label={`${b.label} English`} defaultValue={b.en} rows={3} className="input" />

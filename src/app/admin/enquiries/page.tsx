@@ -3,12 +3,14 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import type { EnquiryStatus, EnquiryType } from "@/generated/prisma/enums";
+import { services } from "@/content/services";
 
 /** Admin pages read the session on every request; they block instead of streaming a shell. */
 export const instant = false;
 
 export const metadata: Metadata = { title: "Enquiries" };
-const TYPES: EnquiryType[] = ["ORDER", "CATERING", "MEETING", "CONTACT"];
+/** Catering and meeting requests only exist when the restaurant offers catering (src/content/services.ts). */
+const TYPES: EnquiryType[] = services.catering ? ["ORDER", "CATERING", "MEETING", "CONTACT"] : ["ORDER", "CONTACT"];
 const STATUSES: EnquiryStatus[] = ["NEW", "CONTACTED", "CLOSED"];
 
 export default async function Enquiries({ searchParams }: PageProps<"/admin/enquiries">) {
@@ -33,25 +35,25 @@ export default async function Enquiries({ searchParams }: PageProps<"/admin/enqu
       <header>
         <h1 className="font-display text-3xl uppercase">Enquiries</h1>
         <p className="meta mt-1 max-w-2xl">
-          A copy of every order, catering request, meeting request and message started on the website. The customer still has to press send in WhatsApp, so an entry here does not always mean a message arrived.
+          {services.catering ? "A copy of every order, catering request, meeting request and message started on the website." : "A copy of every WhatsApp order and contact message started on the website."} The customer still has to press send in WhatsApp, so an entry here does not always mean a message arrived.
         </p>
         {sp.deleted ? <p className="mt-2 text-ok">Enquiry deleted.</p> : null}
       </header>
       <div className="flex flex-wrap gap-2">
-        <Link href={link({ type: undefined })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${!type ? "border-gold text-gold" : "border-line text-sand"}`}>
+        <Link href={link({ type: undefined })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${!type ? "border-gold bg-gold font-medium text-ink" : "border-line text-sand hover:text-ivory"}`}>
           All types
         </Link>
         {TYPES.map((t) => (
-          <Link key={t} href={link({ type: t })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${type === t ? "border-gold text-gold" : "border-line text-sand"}`}>
+          <Link key={t} href={link({ type: t })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${type === t ? "border-gold bg-gold font-medium text-ink" : "border-line text-sand hover:text-ivory"}`}>
             {t.toLowerCase()}
           </Link>
         ))}
         <span className="mx-2 w-px bg-line" />
-        <Link href={link({ status: undefined })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${!status ? "border-gold text-gold" : "border-line text-sand"}`}>
+        <Link href={link({ status: undefined })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${!status ? "border-gold bg-gold font-medium text-ink" : "border-line text-sand hover:text-ivory"}`}>
           Any status
         </Link>
         {STATUSES.map((s) => (
-          <Link key={s} href={link({ status: s })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${status === s ? "border-gold text-gold" : "border-line text-sand"}`}>
+          <Link key={s} href={link({ status: s })} className={`rounded-full border px-3 py-1.5 text-[0.875rem] ${status === s ? "border-gold bg-gold font-medium text-ink" : "border-line text-sand hover:text-ivory"}`}>
             {s.toLowerCase()}
           </Link>
         ))}
@@ -72,7 +74,7 @@ export default async function Enquiries({ searchParams }: PageProps<"/admin/enqu
               {rows.map((e) => (
                 <tr key={e.id} className="hover:bg-ivory/[0.03]">
                   <td className="py-3 text-sand">{e.createdAt.toLocaleString("en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}</td>
-                  <td className="py-3 text-gold">{e.type.toLowerCase()}</td>
+                  <td className="py-3"><span className="rounded-full border border-line px-2 py-0.5 text-[0.75rem] uppercase tracking-wider text-sand">{e.type.toLowerCase()}</span></td>
                   <td className="py-3">
                     <Link href={`/admin/enquiries/${e.id}`} className="link-underline text-ivory">
                       {e.name}

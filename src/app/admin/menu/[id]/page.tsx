@@ -23,7 +23,7 @@ export default async function EditItem({ params }: PageProps<"/admin/menu/[id]">
   return (
     <div className="grid gap-6">
       <Link href="/admin/menu" className="action link-underline text-sand inline-flex min-h-11 items-center">
-        Back to menu
+        ← All dishes
       </Link>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-display text-3xl uppercase [overflow-wrap:anywhere]">{item.nameEn}</h1>
