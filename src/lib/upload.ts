@@ -3,6 +3,12 @@ import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 
 const MAX_BYTES = 4 * 1024 * 1024;
+
+/**
+ * True when a Vercel Blob store is connected: either the older read-write token, or (stores connected
+ * since late 2026) BLOB_STORE_ID, which @vercel/blob pairs with the deployment's OIDC token by itself.
+ */
+const hasBlobStore = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
 /**
@@ -22,7 +28,7 @@ export async function storeImage(file: File, folder: "menu" | "gallery" | "cater
   const out = await img.webp({ quality: 84, alphaQuality: 90 }).toBuffer();
   const name = `${folder}/${randomUUID()}.webp`;
 
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  if (hasBlobStore()) {
     const { put } = await import("@vercel/blob");
     const blob = await put(name, out, { access: "public", contentType: "image/webp", addRandomSuffix: false });
     return blob.url;
@@ -40,7 +46,7 @@ export async function storeImage(file: File, folder: "menu" | "gallery" | "cater
 
 /** Removes a Blob file we uploaded earlier (local files and seed images are left alone). */
 export async function removeStoredImage(url: string | null | undefined) {
-  if (!url || !process.env.BLOB_READ_WRITE_TOKEN || !url.includes(".blob.vercel-storage.com")) return;
+  if (!url || !hasBlobStore() || !url.includes(".blob.vercel-storage.com")) return;
   try {
     const { del } = await import("@vercel/blob");
     await del(url);

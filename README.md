@@ -43,7 +43,7 @@ reuse another restaurant's `DATABASE_URL`, `AUTH_SECRET` or Blob store.
 3. **Add a database.** In the project: Storage → Create → **Neon** or **Prisma Postgres** (free) → connect it
    to this project. The site reads `DATABASE_URL` / `DATABASE_URL_UNPOOLED` (Neon) or `POSTGRES_URL`
    (Prisma Postgres) automatically (see `src/lib/db-url.ts`).
-4. **Add image storage.** Storage → Create → **Blob** → connect. This adds `BLOB_READ_WRITE_TOKEN`.
+4. **Add image storage.** Storage → Create → **Blob** → connect. This adds `BLOB_STORE_ID` (or `BLOB_READ_WRITE_TOKEN` on older stores); either works.
 5. **Add environment variables** (Settings → Environment Variables):
 
    | Name | Value |

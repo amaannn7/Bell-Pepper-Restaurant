@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Third-party design references (not ours to publish)
 /docs/brand/inspiration/
+
+# Vercel admin login (local note, never commit)
+.vercel-admin-login.txt
